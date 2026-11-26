@@ -2,6 +2,7 @@
 """Compile homework Markdown with Pandoc and XeLaTeX, without HTML."""
 import argparse
 import json
+import os
 import re
 import shutil
 import subprocess
@@ -30,8 +31,11 @@ def build(source, size='default', theme='blue'):
     title = heading.group(1) if heading else source.stem
     if heading:
         text = text[:heading.start()] + text[heading.end():]
-    body = subprocess.run(['pandoc', '--from=markdown+tex_math_dollars-raw_html', '--to=latex', '--wrap=none'], input=text, text=True, check=True, capture_output=True).stdout
+    body = subprocess.run(['pandoc', '--from=markdown+tex_math_dollars-raw_html-implicit_figures', '--to=latex', '--wrap=none'], input=text, text=True, check=True, capture_output=True).stdout
     body = re.sub(r'(\\textbf\{问题[一二三四五六七八九十]+\})[ \t]*', lambda match: match[1] + r'\hspace{0.25em}', body)
+    body = re.sub(r'^\\includegraphics[^\n]+$',
+                  lambda match: r'{\centering\noindent ' + match[0] + r'\par}',
+                  body, flags=re.MULTILINE)
     values = {'TITLE': title, 'REDHEAD': config.get('redhead', '矩阵理论课程作业'), 'NUMBER': config.get('document-number', ''), 'ISSUER': config.get('issuer', ''), 'DATE': config.get('publication-date', ''), 'PRINTER': config.get('printer', ''), 'PRINTDATE': config.get('print-date', ''), 'REVISION': config.get('revision', '')}
     template = (ROOT / 'templates/homework.tex').read_text()
     color = THEMES[theme]['color'].lstrip('#')
@@ -50,7 +54,8 @@ def build(source, size='default', theme='blue'):
     with tempfile.TemporaryDirectory(prefix='matrix-latex-') as directory:
         work = Path(directory)
         (work / 'homework.tex').write_text(template)
-        result = subprocess.run(['latexmk', '-xelatex', '-interaction=nonstopmode', '-halt-on-error', '-file-line-error', 'homework.tex'], cwd=work, text=True, capture_output=True)
+        env = {**os.environ, 'TEXINPUTS': os.pathsep.join((str(ROOT), os.environ.get('TEXINPUTS', ''), ''))}
+        result = subprocess.run(['latexmk', '-xelatex', '-interaction=nonstopmode', '-halt-on-error', '-file-line-error', 'homework.tex'], cwd=work, env=env, text=True, capture_output=True)
         log = (work / 'homework.log').read_text(errors='replace') if (work / 'homework.log').exists() else result.stdout + result.stderr
         (out / f'{stem}.log').write_text(log)
         (out / f'{stem}.tex').write_text(template)
