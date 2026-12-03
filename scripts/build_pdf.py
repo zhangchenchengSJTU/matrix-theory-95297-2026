@@ -38,6 +38,15 @@ def build(source, size='default', theme='blue'):
                   body, flags=re.MULTILINE)
     values = {'TITLE': title, 'REDHEAD': config.get('redhead', '矩阵理论课程作业'), 'NUMBER': config.get('document-number', ''), 'ISSUER': config.get('issuer', ''), 'DATE': config.get('publication-date', ''), 'PRINTER': config.get('printer', ''), 'PRINTDATE': config.get('print-date', ''), 'REVISION': config.get('revision', '')}
     template = (ROOT / 'templates/homework.tex').read_text()
+    compact = config.get('layout') == 'compact'
+    spacing = {
+        'MASTHEADHEIGHT': '62mm' if compact else '85.064mm',
+        'MASTHEADTOP': '20mm' if compact else '35mm',
+        'TITLEGAP': '36pt' if compact else '60pt',
+        'SECTIONGAP': '20pt' if compact else '30pt',
+    }
+    for key, value in spacing.items():
+        template = template.replace(f'@@{key}@@', value)
     color = THEMES[theme]['color'].lstrip('#')
     rgb = ','.join(str(int(color[index:index + 2], 16)) for index in (0, 2, 4))
     template = template.replace('@@THEMECOLOR@@', rgb)

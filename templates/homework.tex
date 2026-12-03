@@ -28,25 +28,25 @@
 \fontsize{16pt}{30pt}\selectfont
 \raggedright
 \setlength{\parindent}{2em}
-\noindent\vbox to 85.064mm{%
-\vspace*{35mm}
+\noindent\vbox to @@MASTHEADHEIGHT@@{%
+\vspace*{@@MASTHEADTOP@@}
 {\centering\color{documentcolor}\titlefont\fontsize{36pt}{44pt}\selectfont\bfseries
 \scalebox{1}[1.4]{@@REDHEAD@@}\par}
 \vfill
 {\centering @@NUMBER@@\par}
 \vspace{4mm}
 {\color{documentcolor}\hrule height0.6mm}}\par
-\vspace{60pt}
+\vspace{@@TITLEGAP@@}
 {\centering\titlefont\fontsize{@@TITLEFONT@@pt}{@@BODYLINE@@pt}\selectfont @@TITLE@@\par}
-\vspace{30pt}
+\vspace{@@SECTIONGAP@@}
 \fontsize{@@BODYFONT@@pt}{@@BODYLINE@@pt}\selectfont
 @@BODY@@
-\par\vspace{30pt}
+\par\vspace{@@SECTIONGAP@@}
 \begin{flushright}
 @@ISSUER@@\hspace{2em}\\
 @@DATE@@\hspace{2em}
 \end{flushright}
-\vspace{30pt}
+\vspace{@@SECTIONGAP@@}
 \noindent\begin{minipage}{\textwidth}
 \hrule height0.35mm
 \vspace{2pt}
