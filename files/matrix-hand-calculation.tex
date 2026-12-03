@@ -1,0 +1,1671 @@
+\documentclass[UTF8,a4paper,zihao=-4]{ctexart}
+\usepackage{amsmath,amssymb}
+\usepackage[margin=2.5cm,headheight=24pt]{geometry}
+\usepackage{enumitem,xcolor,fancyhdr}
+\usepackage[unicode,colorlinks]{hyperref}
+
+\definecolor{CourseBlue}{HTML}{075D95}
+\definecolor{CourseGray}{HTML}{4B5968}
+\hypersetup{
+  pdftitle={矩阵理论计算题例题解答},
+  linkcolor=CourseBlue,
+  urlcolor=CourseBlue
+}
+
+\newlist{practice}{enumerate}{1}
+\setlist[practice]{
+  label=\textcolor{CourseBlue}{\textbf{Ex \arabic{section}-\arabic*}},
+  leftmargin=*,
+  widest=2
+}
+\newcommand{\practiceheading}{%
+  \noindent\textcolor{CourseBlue}{\textbf{练习.}}\par\nopagebreak[4]%
+}
+
+\ctexset{section={
+  number={\arabic{section}.},
+  aftername={\enspace},
+  format={\raggedright\Large\sffamily\bfseries\color{CourseBlue}}
+}}
+\makeatletter
+\renewcommand*{\l@section}{\@dottedtocline{1}{0pt}{2.5em}}
+\makeatother
+
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\color{CourseGray}矩阵理论}
+\fancyhead[R]{\small\color{CourseGray}\nouppercase{\leftmark}}
+\fancyfoot[C]{\small\color{CourseGray}\thepage}
+\renewcommand{\headrulewidth}{0.35pt}
+\renewcommand{\headrule}{\hbox to\headwidth{\color{CourseBlue}\leaders\hrule height\headrulewidth\hfill}}
+\renewcommand{\sectionmark}[1]{\markboth{\thesection.\enspace#1}{}}
+
+\begin{document}
+\thispagestyle{plain}
+\noindent{\color{CourseBlue}\sffamily\LARGE\bfseries 矩阵理论计算题例题解答}\par
+\smallskip
+{\color{CourseBlue}\hrule height 0.8pt}
+\tableofcontents
+\clearpage
+
+\section{最简行阶梯形与基本子空间}
+\begingroup
+\setlength{\abovedisplayskip}{6pt}
+\setlength{\belowdisplayskip}{6pt}
+\setlength{\abovedisplayshortskip}{4pt}
+\setlength{\belowdisplayshortskip}{4pt}
+给定实矩阵
+\[
+ A=\begin{bmatrix}
+  5&2& 7&4&10\\
+  2&1& 3&2& 4\\
+  9&3&12&6&18
+ \end{bmatrix}.
+\]
+求 $A$ 的最简行阶梯形, 并求零空间和列空间各自的一组基.
+
+\begin{enumerate}
+ \renewcommand{\labelenumi}{(\theenumi)}
+ \item \textbf{求最简行阶梯形.}
+  我们可以一边做初等行变换, 一边观察各列之间的关系.
+  先看第 2 列 $(2,1,3)^{\mathsf T}$ 和第 4 列 $(4,2,6)^{\mathsf T}$. 第 4 列正好是第 2 列的 2倍, 所以消去第 2 列的首项和末项时, 第 4 列的这两项也会变成 $0$.
+  第 1 行减去第 2 行的 2 倍, 第 3 行减去第 2 行的 3 倍, 得到
+  \[
+   B=\begin{bmatrix}
+    1&0&1&0&2\\
+    2&1&3&2&4\\
+    3&0&3&0&6
+   \end{bmatrix}.
+  \]
+  接着看 $B$ 的前两列. 第一列的首项是 $1$, 第二列的首项是 $0$, 但第二列中间还有一个 $1$. 所以第二列无法由第一列乘一个数得到, 前两列线性无关.
+  记这两列为 $b_1,b_2$. 第 3 列是 $b_1+b_2$, 第 4 列是 $2b_2$, 第 5 列是 $2b_1$.
+  现在用逐列贪心法写答案. 前两列分别写成 $e_1=(1,0,0)^{\mathsf T}$ 和 $e_2=(0,1,0)^{\mathsf T}$, 后三列照着刚才的关系写.
+  \[
+   \begin{array}{c|ccccc}
+     \text{输入}&b_1&b_2&b_1+b_2&2b_2&2b_1\\
+     \text{输出}&e_1&e_2&e_1+e_2&2e_2&2e_1
+   \end{array}
+   \qquad
+   H_A=\begin{bmatrix}
+    1&0&1&0&2\\
+    0&1&1&2&0\\
+    0&0&0&0&0
+   \end{bmatrix}.
+  \]
+ \item \textbf{求零空间的一组基.}
+  从 $H_Ax=0$ 读出 $x_1=-x_3-2x_5$, $x_2=-x_3-2x_4$.
+  自由变量是 $x_3,x_4,x_5$.
+  依次令其中一个为 $1$, 另外两个为 $0$, 得到
+  \[
+    (-1,-1,1,0,0)^{\mathsf T},\qquad
+    (0,-2,0,1,0)^{\mathsf T},\qquad
+    (-2,0,0,0,1)^{\mathsf T}.
+  \]
+ \item \textbf{求列空间的一组基.}
+  在 $H_A$ 里, 主元出现在第 1 列和第 2 列. 行变换保留了各列之间的线性关系.
+  按这两个列号回到原矩阵 $A$, 取出 $(5,2,9)^{\mathsf T}$ 和 $(2,1,3)^{\mathsf T}$, 就得到列空间的一组基.
+\end{enumerate}
+\endgroup
+
+\paragraph{备注.} 记 $H_A$ 是 $A$ 的最简行阶梯形. 从 $A$ 做初等行变换得到 $H_A$ 后, 四个基本空间有如下关系.
+\begin{itemize}
+ \item \textbf{零空间相同.} $Ax=0$ 和 $H_Ax=0$ 有完全相同的解.
+ \item \textbf{行空间相同.} $H_A$ 的每一行都可以由 $A$ 的行线性表示. 把行变换倒过来, 反过来也成立.
+ \item \textbf{列空间一般不同.} 各列之间的线性关系保持不变, 所以可以在 $H_A$ 里找出作为列空间基的主元列, 再按列号回到 $A$ 取相应的列.
+ \item \textbf{左零空间一般不同.} 两个左零空间的维数相同. 只看 $H_A$, 可以求出 $H_A^{\mathsf T}$ 的零空间, 但无法直接读出 $A^{\mathsf T}$ 的零空间. 若记录了全部行变换, 就可以把基向量换回去.
+\end{itemize}
+
+\medskip
+\practiceheading
+\begin{practice}
+\item 求 $A=\begin{bmatrix}1&2&0&1&3\\2&4&1&3&7\\1&2&1&2&4\end{bmatrix}$ 的最简行阶梯形, 再求零空间和列空间各自的一组基.
+\item 对 $A=\begin{bmatrix}0&1&2&0&1\\0&2&4&1&3\\0&1&2&1&2\end{bmatrix}$, 按列找出主元列和其余列的线性关系. 写出最简行阶梯形, 并求零空间和列空间各自的一组基.
+\end{practice}
+
+\clearpage
+\section{LU 分解}
+我们希望把 $A$ 写成 $A=LU$, 也就是一个下三角矩阵乘以一个上三角矩阵.
+三角矩阵有许多零, 相乘时常常只需要算几项. 例如, $L$ 的第一行只有第一个位置可能非零,
+所以 $a_{11}=L_{11}U_{11}$. 本节把 $L$ 的对角元都取为 $1$, 因而 $U_{11}=a_{11}$.
+
+给定
+\[
+ A=\begin{bmatrix}
+  2&1&1\\
+  4&5&1\\
+  -2&2&0
+ \end{bmatrix},
+\]
+求 $A=LU$, 其中 $L$ 是对角线全为 $1$ 的下三角矩阵, $U$ 是上三角矩阵.
+
+把 $L$ 的对角元先写成 $1$. 每消一项, 用待消的数除以当前主元, 把商填到 $L$ 的相同位置.
+\[
+ \begin{gathered}
+ A=\begin{bmatrix}2&1&1\\4&5&1\\-2&2&0\end{bmatrix}
+ \xrightarrow{\substack{r_2\mapsto(r_2-2r_1)\\r_3\mapsto(r_3+r_1)}}
+ \begin{bmatrix}2&1&1\\0&3&-1\\0&3&1\end{bmatrix}
+ \xrightarrow{r_3\mapsto(r_3-r_2)}
+ \begin{bmatrix}2&1&1\\0&3&-1\\0&0&2\end{bmatrix}=U.
+ \end{gathered}
+\]
+第 1 行开头是 $2$. 要消掉第 2 行开头的 $4$, 就从第 2 行减去第 1 行的 2倍, 在 $L_{21}$ 记下 $2$.
+要消掉第 3 行开头的 $-2$, 就给第 3 行加上第 1 行. 这相当于减去第 1 行的 $-1$ 倍, 所以在 $L_{31}$ 记下 $-1$.
+接着看第二列, 第 2 行和第 3 行的这项都是 $3$. 从第 3 行减去一次第 2 行, 在 $L_{32}$ 记下 $1$. 得到
+\[
+ L=\begin{bmatrix}1&0&0\\2&1&0\\-1&1&1\end{bmatrix}.
+\]
+
+\medskip
+\practiceheading
+\begin{practice}
+\item 求 $\begin{bmatrix}2&1&0\\4&5&3\\-2&2&4\end{bmatrix}$ 的 $LU$ 分解, 要求 $L$ 的对角元为 $1$.
+\item 按列消元, 写出 $\begin{bmatrix}3&0&2\\-3&2&-1\\6&2&7\end{bmatrix}$ 的 $L,U$. 指出每个消元乘子在 $L$ 中的位置.
+\end{practice}
+
+\clearpage
+\section{带行置换的 LU 分解}
+给定
+\[
+ A=\begin{bmatrix}
+  1&1&0\\
+  2&2&1\\
+  3&4&2
+ \end{bmatrix},
+\]
+求置换矩阵 $P$, 以及满足 $PA=LU$ 的 $L,U$.
+
+第一列照常消元, 先记下乘子 $2$ 和 $3$. 到了第二列, 主元位置上是 $0$, 它下方是 $1$,
+因此交换第 2 行和第 3 行.
+\[
+ A
+ \xrightarrow{\substack{r_2\mapsto(r_2-2r_1)\\r_3\mapsto(r_3-3r_1)}}
+ \begin{bmatrix}1&1&0\\0&0&1\\0&1&2\end{bmatrix}
+ \xrightarrow{(r_2,r_3)\mapsto(r_3,r_2)}
+ \begin{bmatrix}1&1&0\\0&1&2\\0&0&1\end{bmatrix}=U.
+\]
+换行时, $L$ 中已经记好的乘子也跟着各自的行换位置. 本题只记好了第一列, 所以只交换这一列里的 $2$ 和 $3$.
+第二个主元下方已经是 $0$, 因此 $L_{32}=0$. 对单位矩阵做同一次换行, 得到 $P$.
+\[
+ P=\begin{bmatrix}1&0&0\\0&0&1\\0&1&0\end{bmatrix},
+ \qquad
+ L=\begin{bmatrix}1&0&0\\3&1&0\\2&0&1\end{bmatrix}.
+\]
+
+\medskip
+\practiceheading
+\begin{practice}
+\item 对 $A=\begin{bmatrix}0&1&2\\2&3&1\\1&2&0\end{bmatrix}$, 第一步先交换第 1 行和第 2 行, 再求 $PA=LU$.
+\item 对 $A=\begin{bmatrix}1&2&0\\2&4&1\\-1&0&2\end{bmatrix}$, 第一列先用原来的第 1 行消元, 再求 $PA=LU$. 说明换行后第一列的乘子怎样排列.
+\end{practice}
+
+\clearpage
+\section{Cholesky 分解}
+给定对称正定矩阵
+\[
+ A=\begin{bmatrix}4&2&2\\2&5&-1\\2&-1&3\end{bmatrix},
+\]
+求 $A=GG^{\mathsf T}$, 其中 $G=(g_{ij})$ 是对角元为正的下三角矩阵.
+
+先做普通 $LU$ 分解. 第一列的两个乘子都是 $2/4=1/2$, 填入 $L_{21},L_{31}$.
+消完第一列后, 第二列的乘子是 $-2/4=-1/2$, 填入 $L_{32}$.
+\[
+ A
+ \xrightarrow{\substack{r_2\mapsto(r_2-\frac12 r_1)\\r_3\mapsto(r_3-\frac12 r_1)}}
+ \begin{bmatrix}4&2&2\\0&4&-2\\0&-2&2\end{bmatrix}
+ \xrightarrow{r_3\mapsto(r_3+\frac12 r_2)}
+ \begin{bmatrix}4&2&2\\0&4&-2\\0&0&1\end{bmatrix}=U.
+\]
+记 $U$ 的对角元为 $D=\operatorname{diag}(4,4,1)$. 用 $4,4,1$ 分别除 $U$ 的三行,
+得到的就是 $L^{\mathsf T}$, 所以 $A=LDL^{\mathsf T}$.
+把 $D$ 的正平方根分给两边, 得到 Cholesky 因子
+\[
+ G=LD^{1/2}
+ =\begin{bmatrix}1&0&0\\\frac12&1&0\\\frac12&-\frac12&1\end{bmatrix}
+  \begin{bmatrix}2&0&0\\0&2&0\\0&0&1\end{bmatrix}
+ =\begin{bmatrix}2&0&0\\1&2&0\\1&-1&1\end{bmatrix},
+ \qquad
+ A=GG^{\mathsf T}.
+\]
+
+\medskip
+\practiceheading
+\begin{practice}
+\item 求 $\begin{bmatrix}9&3&-3\\3&5&1\\-3&1&6\end{bmatrix}=GG^{\mathsf T}$, 其中 $G$ 是对角元为正的下三角矩阵.
+\item 先求 $A=\begin{bmatrix}4&-2&2\\-2&5&1\\2&1&6\end{bmatrix}$ 的 $LU$ 分解, 再从 $U$ 的对角元得到 Cholesky 分解.
+\end{practice}
+
+\clearpage
+\section{矩阵求逆}
+求 $A=\begin{bmatrix}1&1&0\\1&2&1\\0&1&2\end{bmatrix}$ 的逆矩阵.
+
+仍然把单位矩阵接在 $A$ 的右边. 做完向下消元后, 再从最后一个主元开始往上消, 直到左边变成单位矩阵.
+\[
+ \begin{gathered}[c]
+ [A\mid I]=
+ \begin{bmatrix}\begin{array}{@{}rrr|rrr@{}}
+ 1&1&0&1&0&0\\1&2&1&0&1&0\\0&1&2&0&0&1
+ \end{array}\end{bmatrix}
+ \xrightarrow{r_2 \mapsto (r_2-r_1)}
+ \begin{bmatrix}\begin{array}{@{}rrr|rrr@{}}
+ 1&1&0&1&0&0\\0&1&1&-1&1&0\\0&1&2&0&0&1
+ \end{array}\end{bmatrix}
+ \\[6pt]
+ \xrightarrow{r_3 \mapsto (r_3-r_2)}
+ \begin{bmatrix}\begin{array}{@{}rrr|rrr@{}}
+ 1&1&0&1&0&0\\0&1&1&-1&1&0\\0&0&1&1&-1&1
+ \end{array}\end{bmatrix}
+ \xrightarrow{r_2 \mapsto (r_2-r_3)}
+ \begin{bmatrix}\begin{array}{@{}rrr|rrr@{}}
+ 1&1&0&1&0&0\\0&1&0&-2&2&-1\\0&0&1&1&-1&1
+ \end{array}\end{bmatrix}
+ \\[6pt]
+ \xrightarrow{r_1 \mapsto (r_1-r_2)}
+ \begin{bmatrix}\begin{array}{@{}rrr|rrr@{}}
+ 1&0&0&3&-2&1\\0&1&0&-2&2&-1\\0&0&1&1&-1&1
+ \end{array}\end{bmatrix}=[I\mid E].
+ \end{gathered}
+\]
+记右半边的结果为 $E$. 两边做的是同一串行变换, 所以 $EA=I$. 右半边就是
+\[
+ A^{-1}=\begin{bmatrix}3&-2&1\\-2&2&-1\\1&-1&1\end{bmatrix}.
+\]
+
+\medskip
+\practiceheading
+\begin{practice}
+\item 用增广矩阵求 $\begin{bmatrix}1&2&1\\0&1&1\\1&1&1\end{bmatrix}$ 的逆矩阵.
+\item 对 $A=\begin{bmatrix}1&0&1\\1&1&0\\0&1&1\end{bmatrix}$, 把 $[A\mid I]$ 化成 $[I\mid A^{-1}]$, 再乘回去验算.
+\end{practice}
+
+\clearpage
+\section{线性映射的矩阵表示}
+在矩阵空间 $\mathbb R^{2\times3}$ 上定义 $T(X)=AX-XB$, 其中
+\[
+ A=\begin{bmatrix}1&2\\0&3\end{bmatrix},
+ \qquad B=\begin{bmatrix}0&1&0\\0&1&1\\0&0&2\end{bmatrix}.
+\]
+记 $E_{ij}$ 为第 $(i,j)$ 项是 $1$, 其余各项都是 $0$ 的 $2\times3$ 矩阵.
+求 $T$ 在有序基 $\mathcal B=(E_{11},E_{21},E_{12},E_{22},E_{13},E_{23})$ 下的矩阵表示.
+
+按 $\mathcal B$ 的顺序, 逐个计算基矩阵的像.
+\[
+ \begin{aligned}
+  T(E_{11})&=AE_{11}-E_{11}B=E_{11}-E_{12},\\
+  T(E_{21})&=AE_{21}-E_{21}B=2E_{11}+3E_{21}-E_{22},\\
+  T(E_{12})&=AE_{12}-E_{12}B=-E_{13},\\
+  T(E_{22})&=AE_{22}-E_{22}B=2E_{12}+2E_{22}-E_{23},\\
+  T(E_{13})&=AE_{13}-E_{13}B=-E_{13},\\
+  T(E_{23})&=AE_{23}-E_{23}B=2E_{13}+E_{23}.
+ \end{aligned}
+\]
+把每个结果在 $\mathcal B$ 下的坐标排成一列, 得到
+\[
+ [T]_{\mathcal B}=
+ \begin{bmatrix}
+  1& 2& 0&0& 0&0\\
+  0& 3& 0&0& 0&0\\
+ -1& 0& 0&2& 0&0\\
+  0&-1& 0&2& 0&0\\
+  0& 0&-1&0&-1&2\\
+  0& 0& 0&-1&0&1
+ \end{bmatrix}.
+\]
+
+\medskip
+\practiceheading
+\begin{practice}
+\item 在 $\mathbb R^{2\times2}$ 上定义 $T(X)=BX+X^{\mathsf T}$, 其中 $B=\begin{bmatrix}1&2\\0&-1\end{bmatrix}$.
+
+取有序基 $(E_{11},E_{21},E_{12},E_{22})$, 求 $T$ 的矩阵表示.
+\item 设 $\mathcal P_2$ 是次数不超过 $2$ 的实多项式空间. 对 $T(p)=(p(1),p'(0))^{\mathsf T}$, 输入基取 $(1,t,t^2)$, 输出基取 $\mathbb R^2$ 的标准基. 求矩阵表示.
+\end{practice}
+
+\clearpage
+\section{换基与矩阵表示}
+设 $\phi\colon U\to V$ 是线性映射, $(u_1,u_2)$ 是 $U$ 的基, $(v_1,v_2,v_3)$ 是 $V$ 的基.
+已知 $\phi$ 在这组基下的矩阵表示为
+$M=\begin{bmatrix}1&1&3\\2&1&3\end{bmatrix}^{\mathsf T}$.
+换言之, 有以下式子
+\[
+ \phi(u_1,u_2)\overset{\text{定义}}{=}(\phi(u_1),\phi(u_2))=(v_1,v_2,v_3)M.
+\]
+试求 $\phi$ 在基 $(u_2,u_1+u_2)$, $(v_1+v_3,v_1-v_2,v_2+2v_3)$ 下的矩阵表示 $M'$.
+换言之, 有以下式子
+\[
+ \phi(u_2,u_1+u_2)=(v_1+v_3,\ v_1-v_2,\ v_2+2v_3)M'.
+\]
+
+先找 $U$ 的换基矩阵 $P$. 把 $u_2$ 和 $u_1+u_2$ 在旧基 $(u_1,u_2)$ 下的坐标排成列, 得到
+\[
+ (u_2,u_1+u_2)=(u_1,u_2)P,\qquad
+ P=\begin{bmatrix}0&1\\1&1\end{bmatrix}.
+\]
+再找 $V$ 的换基矩阵 $Q$. 把三个新基向量在旧基 $(v_1,v_2,v_3)$ 下的坐标排成列, 得到
+\[
+ (v_1+v_3,\ v_1-v_2,\ v_2+2v_3)=(v_1,v_2,v_3)Q,\qquad
+ Q=\begin{bmatrix}1&1&0\\0&-1&1\\1&0&2\end{bmatrix}.
+\]
+由 $\phi$ 的线性性和题目中 $M'$ 的定义, 有
+\[
+ \phi(u_1,u_2)P
+ =\phi(u_2,u_1+u_2)
+ =(v_1,v_2,v_3)QM'.
+\]
+把 $\phi(u_1,u_2)=(v_1,v_2,v_3)M$ 代入, 比较旧基 $(v_1,v_2,v_3)$ 下的坐标, 得 $MP=QM'$. 因此
+\[
+ M'=Q^{-1}MP
+ =\begin{bmatrix}2&2&-1\\-1&-2&1\\-1&-1&1\end{bmatrix}
+  \begin{bmatrix}2&3\\1&2\\3&6\end{bmatrix}
+ =\begin{bmatrix}3&4\\-1&-1\\0&1\end{bmatrix}.
+\]
+
+\medskip
+\practiceheading
+\begin{practice}
+\item 设 $(u_1,u_2)$ 是 $U$ 的基, $(v_1,v_2,v_3)$ 是 $V$ 的基, 且 $\phi(u_1,u_2)=(v_1,v_2,v_3)M$, 其中 $M=\begin{bmatrix}1&2\\-1&3\\2&0\end{bmatrix}$. 分别改用 $(u_1+u_2,u_2)$ 和 $(v_1,v_1+v_2,v_2+v_3)$, 求新矩阵.
+\item 设 $(e_1,e_2,e_3)$ 是线性空间 $V$ 的基, $T\colon V\to V$ 在此基下的矩阵为 $\begin{bmatrix}1&0&2\\0&2&1\\0&0&3\end{bmatrix}$. 将输入和输出都换到基 $(e_3,e_1+e_2,e_2)$, 求新矩阵.
+\end{practice}
+
+\clearpage
+\section{对偶基与对偶变换}
+设 $\mathcal P_4$ 是次数不超过 $4$ 的实多项式空间, 取基
+$\mathcal B=(1,t,t^2,t^3,t^4)$. 定义 $T\colon\mathcal P_4\to\mathcal P_4$,
+\[
+ T(p)(t)=p'(t)+t p''(t).
+\]
+求 $\mathcal B$ 的对偶基以及 $T$ 和对偶变换 $T^\vee$ 在相应基下的矩阵.
+
+\medskip
+\noindent\textbf{Step 1. 写出对偶基.}\par
+对 $k=0,1,\ldots,4$, 令 $f_k(p)=p^{(k)}(0)/k!$, 其中 $f_0(p)=p(0)$.
+如果 $p(t)=a_0+a_1t+\cdots+a_4t^4$, 就有 $f_k(p)=a_k$.
+所以 $f_k$ 在 $t^k$ 上取值 $1$, 在其余基向量上取值 $0$.
+因此 $\mathcal B^\vee=(f_0,f_1,f_2,f_3,f_4)$ 就是所求的对偶基.
+
+\medskip
+\noindent\textbf{Step 2. 算 $T$ 对基向量的作用.}\par
+$T(1)=0$. 对 $k=1,\ldots,4$, 有 $T(t^k)=k^2t^{k-1}$.
+按 $\mathcal B$ 的顺序, 把这些结果的坐标排成列, 得到左下方的矩阵.
+
+\medskip
+\noindent\textbf{Step 3. 算对偶变换.}\par
+按定义, $(T^\vee f)(p)=f(Tp)$. 例如, $f_1(Tp)$ 取的是 $Tp$ 的一次项系数,
+等于 $4a_2$, 所以 $T^\vee f_1=4f_2$.
+同样可得 $T^\vee f_0=f_1$, $T^\vee f_2=9f_3$, $T^\vee f_3=16f_4$, $T^\vee f_4=0$.
+把它们按列排好, 得到右下方的矩阵.
+\[
+ [T]_{\mathcal B}=
+ \begin{bmatrix}
+ 0&1&0&0&0\\
+ 0&0&4&0&0\\
+ 0&0&0&9&0\\
+ 0&0&0&0&16\\
+ 0&0&0&0&0
+ \end{bmatrix},
+ \qquad
+ [T^\vee]_{\mathcal B^\vee}=
+ \begin{bmatrix}
+ 0&0&0&0&0\\
+ 1&0&0&0&0\\
+ 0&4&0&0&0\\
+ 0&0&9&0&0\\
+ 0&0&0&16&0
+ \end{bmatrix}.
+\]
+可见 $[T^\vee]_{\mathcal B^\vee}=[T]_{\mathcal B}^{\mathsf T}$.
+
+\medskip
+\practiceheading
+\begin{practice}
+\item 在 $\mathcal P_4$ 中取基 $(1,t-1,(t-1)^2,(t-1)^3,(t-1)^4)$.
+用在 $t=1$ 处的取值和求导写出对偶基, 再求导数变换 $p\mapsto p'$ 的对偶矩阵.
+\item 令 $S\colon\mathcal P_4\to\mathcal P_3$ 由 $S(p)=p'+p(1)$ 给出, 两边都取按次数递增的单项式基.
+写出 $S$ 和 $S^\vee$ 的矩阵. 若 $g(q)=q(0)$, 求 $S^\vee g$ 在 $p$ 上的取值.
+\end{practice}
+
+\clearpage
+\section{幂零映射的 Jordan 型}
+设 $\phi\colon\mathbb R^6\to\mathbb R^6$ 是线性映射, 满足
+\[
+ \dim\operatorname{im}\phi=3,\qquad
+ \dim\operatorname{im}\phi^2=1,\qquad
+ \dim\operatorname{im}\phi^3=0.
+\]
+求 $\phi$ 的 Jordan 型.
+
+\medskip
+\noindent\textbf{Step 1. 从 $\operatorname{im}\phi^2$ 取 $v_1$.}\par
+$\phi^k$ 在 $k=3$ 时第一次变成零映射. 先从一维空间 $\operatorname{im}\phi^2$ 里取一个非零向量 $v_1$ 作为它的一组基.
+
+\medskip
+\noindent\textbf{Step 2. 求 $\operatorname{im}\phi$ 的一组基 $(v_1,v_2,v_3)$.}\par
+因为 $\phi(\operatorname{im}\phi)=\operatorname{im}\phi^2$, 可以在 $\operatorname{im}\phi$ 里取 $v_2$, 使 $\phi(v_2)=v_1$.
+又因为 $\phi(v_1)=0$, 所以 $v_1,v_2$ 线性无关. 接下来把它们补成 $\operatorname{im}\phi$ 的一组基 $(v_1,v_2,v_3)$.
+这里让 $v_3$ 满足 $\phi(v_3)=0$. 这是可行的, 因为 $\phi$ 在 $\operatorname{im}\phi$ 上的像只有一维,
+所以 $\operatorname{im}\phi\cap\ker\phi$ 有 $3-1=2$ 维, 可以在里面找一个与 $v_1$ 线性无关的 $v_3$.
+
+\medskip
+\noindent\textbf{Step 3. 接长两条链, 再补上 $v_6$.}\par
+现在有两条链 $v_2\xrightarrow{\phi}v_1$ 和 $v_3$. 由于 $v_2,v_3$ 都在 $\operatorname{im}\phi$ 里,
+分别取它们在 $\phi$ 下的原像 $v_4,v_5$, 就把链各接长了一步.
+\[
+ v_4\xrightarrow{\phi}v_2\xrightarrow{\phi}v_1\xrightarrow{\phi}0,\qquad
+ v_5\xrightarrow{\phi}v_3\xrightarrow{\phi}0.
+\]
+为什么这五个向量线性无关? 若它们的一个线性组合等于 $0$, 作用一次 $\phi$, 得到 $v_1,v_2,v_3$ 的线性组合.
+这三个向量是 $\operatorname{im}\phi$ 的一组基, 所以原来 $v_2,v_4,v_5$ 的系数都是 $0$.
+剩下的 $v_1,v_3$ 也线性无关, 因此五个系数全为 $0$.
+最后 $\ker\phi$ 有 $6-3=3$ 维, 在其中取 $v_6$, 把 $(v_1,v_3)$ 补成一组基.
+用同样的方法可知, 加上 $v_6$ 后的六个向量是 $\mathbb R^6$ 的一组基.
+
+\medskip
+\noindent\textbf{Step 4. 按链排列基向量, 写出 $J$.}\par
+把每条链从靠近 $0$ 的一端往回排, 最后接上单独的 $v_6$. 于是
+\[
+ \begin{aligned}
+  \phi(v_1\mid v_2\mid v_4\mid v_3\mid v_5\mid v_6)
+   &=(0\mid v_1\mid v_2\mid 0\mid v_3\mid 0)\\
+   &=(v_1\mid v_2\mid v_4\mid v_3\mid v_5\mid v_6)J,
+ \end{aligned}
+ \qquad
+ J=\begin{bmatrix}
+ 0&1&0&0&0&0\\
+ 0&0&1&0&0&0\\
+ 0&0&0&0&0&0\\
+ 0&0&0&0&1&0\\
+ 0&0&0&0&0&0\\
+ 0&0&0&0&0&0
+ \end{bmatrix}.
+\]
+所以 Jordan 型由大小为 $3,2,1$ 的三个零特征值 Jordan 块组成.
+
+\paragraph{备注.} 下图把前三步得到的向量排在一起. 每个箭头表示作用一次 $\phi$.
+\[
+ \renewcommand{\arraystretch}{1.45}
+ \begin{array}{@{}l|r@{\qquad}rl@{}}
+  \text{Step 1} & v_1 & &\\
+  \text{Step 2} & v_2\longrightarrow v_1 & v_3 &\\
+  \text{Step 3} & v_4\longrightarrow v_2\longrightarrow v_1
+                & v_5\longrightarrow v_3 & \qquad v_6
+ \end{array}
+\]
+
+\medskip
+\practiceheading
+\begin{practice}
+\item 设 $\phi\colon\mathbb R^5\to\mathbb R^5$ 满足 $\dim\operatorname{im}\phi=2$, $\phi^2=0$. 求 Jordan 型, 并说明怎样从 $\operatorname{im}\phi$ 的一组基出发取 Jordan 基.
+\item 设 $\phi\colon\mathbb R^7\to\mathbb R^7$, 且 $\dim\operatorname{im}\phi^k$ 在 $k=0,1,2,3,4$ 时依次为 $7,4,2,1,0$. 求每条 Jordan 链的长度.
+\end{practice}
+
+\clearpage
+\section{Schur 上三角化}
+给定复矩阵
+\[
+ A=\begin{bmatrix}2+i&i&1\\-2i&-1+i&4i\\-2&-3i&i\end{bmatrix}.
+\]
+用 Householder 反射找一个酉矩阵 $Q$, 使 $Q^*AQ=T$ 为上三角矩阵. 这里 $Q^*$ 表示共轭转置.
+
+\medskip
+\noindent\textbf{Step 1. 把一个单位特征向量变成第一个标准基向量.}\par
+取特征值 $\lambda=2+i$. 解 $(A-\lambda I)x=0$, 得到单位特征向量 $q=(1,2i,2)^{\mathsf T}/3$.
+这里 $q$ 的首项是实数. 若它带有复相位, 可以给整个特征向量乘一个模为 $1$ 的复数, 使首项成为非负实数.
+取 $w=(1,-i,-1)^{\mathsf T}$, 它与 $e_1-q$ 成比例. Householder 反射矩阵为
+\[
+ H_1=I-\frac{2ww^*}{w^*w}
+   =\frac13\begin{bmatrix}1&-2i&2\\2i&1&-2i\\2&2i&1\end{bmatrix}.
+\]
+可以直接核对 $H_1e_1=q$ 和 $H_1^*=H_1=H_1^{-1}$. 因此 $H_1q=e_1$, 从而
+$(H_1^*AH_1)e_1=H_1^*Aq=(2+i)e_1$.
+这就说明第一次相似变换后, 第 1 列的下方两项都是 $0$. 算出
+\[
+ H_1^*AH_1=
+ \begin{bmatrix}
+  2+i&3i&-1\\
+  0&-1+i&4i\\
+  0&-3i&i
+ \end{bmatrix}.
+\]
+
+\medskip
+\noindent\textbf{Step 2. 对右下角的二阶块做同样的事.}\par
+右下角矩阵 $\begin{bmatrix}-1+i&4i\\-3i&i\end{bmatrix}$ 的特征值为 $-4+i$ 和 $3+i$.
+取 $-4+i$ 对应的单位特征向量 $(4,3i)^{\mathsf T}/5$. 从 $(1,0)^{\mathsf T}$ 减去它, 得到 $(1,-3i)^{\mathsf T}/5$.
+因此用 $w=(1,-3i)^{\mathsf T}$ 构造二阶反射, 再把它放入右下角. 第一个坐标保持不变.
+\[
+ H_2=\begin{bmatrix}1&0&0\\0&4/5&-3i/5\\0&3i/5&-4/5\end{bmatrix}.
+\]
+这次相似变换消去了第二列主元下方的元素. 合起来得到
+\[
+ Q=H_1H_2,\qquad
+ Q^*AQ=H_2^*(H_1^*AH_1)H_2
+  =\begin{bmatrix}2+i&9i/5&13/5\\0&-4+i&-i\\0&0&3+i\end{bmatrix}=T.
+\]
+两次反射都满足 $H_j^*H_j=I$, 所以 $Q^*Q=I$, 即 $Q$ 是酉矩阵.
+
+\medskip
+\practiceheading
+\begin{practice}
+\item 给定 $A=\begin{bmatrix}3+i&i&1\\-2i&i&4i\\-2&-3i&1+i\end{bmatrix}$.
+已知 $q=(1,2i,2)^{\mathsf T}/3$ 是特征值 $3+i$ 的单位特征向量.
+只做 Schur 上三角化的第一步: 用 Householder 反射构造满足 $He_1=q$ 的酉矩阵 $H$, 并算出 $H^*AH$.
+\item 给定 $A=\begin{bmatrix}4-i&-i&1\\2i&1-i&-4i\\-2&3i&2-i\end{bmatrix}$.
+已知 $(1,-2i,2)^{\mathsf T}$ 是特征值 $4-i$ 的特征向量.
+从这个向量出发, 用两次 Householder 反射求酉矩阵 $Q$ 及完整的 Schur 上三角形 $Q^*AQ$.
+\end{practice}
+
+\clearpage
+\section{Jordan 标准型-1}
+求下列矩阵的 Jordan 标准型 $J$ 和过渡矩阵 $P$, 使 $P^{-1}AP=J$.
+\[
+ A=\begin{bmatrix}-2&3&-2\\-3&4&-2\\-2&2&-1\end{bmatrix}.
+\]
+
+\noindent\textbf{(1) 求 Jordan 块.}\par
+特征多项式为 $(t-1)^2(t+1)$. 特征值 $1$ 重复了两次, 先看它有几个线性无关的特征向量.
+\[
+ A-I=\begin{bmatrix}-3&3&-2\\-3&3&-2\\-2&2&-2\end{bmatrix}
+ \ \xrightarrow{\text{行化简}}\
+ \begin{bmatrix}1&-1&0\\0&0&1\\0&0&0\end{bmatrix}.
+\]
+从右边读出 $x_1=x_2$, $x_3=0$. 因此 $\ker(A-I)$ 只有一维, 特征值 $1$ 只有一个块, 大小为 $2$.
+特征值 $-1$ 只出现一次, 对应一个一阶块. 所以
+\[
+ J=J_2(1)\oplus J_1(-1)=\begin{bmatrix}1&1&0\\0&1&0\\0&0&-1\end{bmatrix}.
+\]
+
+\noindent\textbf{(2) 求过渡矩阵.}\par
+先从一维零空间 $\ker(A-I)$ 取基向量 $v_1=(1,1,0)^{\mathsf T}$.
+第 (1) 问已知特征值 $1$ 对应一个二阶块, 所以 $v_1$ 可以作为一条长为 $2$ 的链的末端.
+再解 $(A-I)v_2=v_1$. 化简得 $x_2-x_1=1$, $x_3=1$, 取 $v_2=(0,1,1)^{\mathsf T}$.
+对 $J_1(-1)$, 解 $(A+I)v_3=0$, 取 $v_3=(1,1,1)^{\mathsf T}$.
+
+$v_1,v_2$ 是同一条链上的两个独立向量, $v_3$ 属于另一个特征值的特征空间.
+按 Jordan 块的顺序, 把三个向量的标准坐标排成 $P$ 的各列.
+\[
+ P=(v_1\mid v_2\mid v_3)=\begin{bmatrix}1&0&1\\1&1&1\\0&1&1\end{bmatrix}.
+\]
+验算时逐列看, $AP=(v_1\mid v_1+v_2\mid -v_3)=PJ$, 因而 $P^{-1}AP=J$.
+
+\medskip
+\practiceheading
+\begin{practice}
+\item 求 $A=\begin{bmatrix}-1&3&-2\\-3&5&-2\\-2&2&0\end{bmatrix}$ 的 Jordan 型 $J$ 和过渡矩阵 $P$.
+\item 求 $A=\begin{bmatrix}0&0&-1\\-2&1&2\\1&0&-2\end{bmatrix}$ 的 Jordan 型 $J$ 和过渡矩阵 $P$, 并逐列核对 $AP=PJ$.
+\end{practice}
+
+\clearpage
+\section{Jordan 标准型-2}
+求下列矩阵的 Jordan 标准型 $J$ 和过渡矩阵 $P$, 使 $P^{-1}AP=J$.
+\[
+ A=\begin{bmatrix}0&-1&1\\-1&0&1\\-1&-1&2\end{bmatrix}.
+\]
+
+\noindent\textbf{(1) 求 Jordan 块.}\par
+特征多项式为 $t(t-1)^2$. 这次把 $A-I$ 写出来, 会发现三行相同.
+\[
+ A-I=\begin{bmatrix}-1&-1&1\\-1&-1&1\\-1&-1&1\end{bmatrix}.
+\]
+所以 $\ker(A-I)$ 只受 $x_3=x_1+x_2$ 这一条限制, 有两个自由变量.
+因此特征值 $1$ 有两个一阶块. 特征值 $0$ 只出现一次, 也对应一个一阶块. 取
+\[
+ J=J_1(0)\oplus J_1(1)\oplus J_1(1)=\begin{bmatrix}0&0&0\\0&1&0\\0&0&1\end{bmatrix}.
+\]
+
+\noindent\textbf{(2) 求过渡矩阵.}\par
+第 (1) 问得到的 $J$ 是对角矩阵, 所以 $A$ 可以对角化.
+任取 $N(A)$ 的一组基 $(v_1)$, 再任取 $N(A-I)$ 的一组基 $(v_2,v_3)$.
+这里 $N(\cdot)$ 表示零空间. 按特征值 $0,1,1$ 的顺序把 $v_1,v_2,v_3$ 排成 $P$ 的各列.
+
+本题可取 $v_1=(1,1,1)^{\mathsf T}$. 对 $N(A-I)$, 在 $x_3=x_1+x_2$ 中分别令
+$(x_1,x_2)=(1,0)$ 和 $(0,1)$, 得到 $v_2=(1,0,1)^{\mathsf T}$ 和 $v_3=(0,1,1)^{\mathsf T}$. 因此
+\[
+ P=(v_1\mid v_2\mid v_3)=\begin{bmatrix}1&1&0\\1&0&1\\1&1&1\end{bmatrix}.
+\]
+逐列验算得到 $AP=(0\mid v_2\mid v_3)=PJ$, 所以 $P^{-1}AP=J$.
+
+\paragraph{备注.} $N(A)$ 和 $N(A-I)$ 对应不同的特征值, 交集只有零向量. 因此各自取基再合起来, 就得到 $\mathbb R^3$ 的一组特征向量基.
+
+\medskip
+\practiceheading
+\begin{practice}
+\item 求 $A=\begin{bmatrix}3&0&-2\\1&2&-2\\1&0&0\end{bmatrix}$ 的 Jordan 型及过渡矩阵, 说明怎样在重特征值的特征空间里取基.
+\item 求 $A=\begin{bmatrix}0&-1&-1\\1&2&1\\-1&-1&0\end{bmatrix}$ 的 Jordan 型及过渡矩阵, 并判断 $A$ 是否可对角化.
+\end{practice}
+
+\clearpage
+\section{最小多项式}
+设矩阵 $A$ 的 Jordan 型为
+\[
+ J=J_2(1)\oplus J_1(1)\oplus J_1(-1).
+\]
+求 $A$ 的最小多项式.
+
+$A$ 与 $J$ 相似, 所以只需求能把 $J$ 化为零的最低次数首一多项式.
+由于 $J$ 分成三个块, 这个多项式必须把每个块都化为零.
+
+先看 $J_2(1)=I_2+N$, 其中
+\[
+ N=\begin{bmatrix}0&1\\0&0\end{bmatrix},\qquad N^2=0.
+\]
+对任意多项式 $f$, 展开可得 $f(I_2+N)=f(1)I_2+f'(1)N$.
+这个矩阵为零时, 对角元和右上角分别给出 $f(1)=0$ 和 $f'(1)=0$, 所以需要因子 $(t-1)^2$.
+一阶块 $J_1(1)$ 只要求 $f(1)=0$, 已经包含在这个条件中. $J_1(-1)$ 还要求 $f(-1)=0$.
+因此
+\[
+ m_A(t)=(t-1)^2(t+1).
+\]
+
+\paragraph{备注.} 每个特征值在最小多项式中的指数, 取它所对应的最大 Jordan 块的大小. 本题特征值 $1$ 的最大块是二阶块, 所以指数是 $2$.
+
+\medskip
+\practiceheading
+\begin{practice}
+\item 已知 $J_A=J_3(0)\oplus J_1(0)\oplus J_2(2)$, 求 $A$ 的最小多项式.
+\item 已知 $J_A=J_2(-1)\oplus J_2(-1)\oplus J_1(3)\oplus J_1(3)$, 分别求特征多项式和最小多项式.
+\end{practice}
+
+\clearpage
+\section{实对称矩阵的谱分解}
+给定实对称矩阵
+\[
+ A=\begin{bmatrix}3&1&2\\1&3&2\\2&2&6\end{bmatrix}.
+\]
+求正交矩阵 $Q$ 和对角矩阵 $\Lambda$, 使 $Q^{\mathsf T}AQ=\Lambda$.
+
+\medskip
+\noindent\textbf{Step 1. 求特征值和重数.}\par
+特征多项式为 $(t-8)(t-2)^2$, 所以特征值 $8$ 的代数重数为 $1$, 特征值 $2$ 的代数重数为 $2$.
+
+\medskip
+\noindent\textbf{Step 2. 求两两垂直的特征向量.}\par
+对特征值 $8$, 解 $(A-8I)x=0$, 取 $v_1=(1,1,2)^{\mathsf T}$.
+对特征值 $2$, 解 $(A-2I)x=0$, 得 $x_1+x_2+2x_3=0$. 先取 $v_2=(1,-1,0)^{\mathsf T}$.
+再要求 $v_3$ 与 $v_2$ 垂直, 即 $x_1=x_2$, 所以可取 $v_3=(1,1,-1)^{\mathsf T}$.
+
+实对称矩阵中, 不同特征值对应的特征向量互相垂直, 所以 $v_1$ 与 $v_2,v_3$ 都垂直.
+再加上刚才选出的 $v_2\perp v_3$, 所以 $v_1,v_2,v_3$ 两两垂直.
+
+\medskip
+\noindent\textbf{Step 3. 归一化, 求 $Q$.}\par
+将 $v_1,v_2,v_3$ 分别除以各自的长度 $\sqrt{6},\sqrt{2},\sqrt{3}$, 再按列排成 $Q$.
+\[
+ Q=\begin{bmatrix}
+  1/\sqrt{6}&1/\sqrt{2}&1/\sqrt{3}\\
+  1/\sqrt{6}&-1/\sqrt{2}&1/\sqrt{3}\\
+  2/\sqrt{6}&0&-1/\sqrt{3}
+ \end{bmatrix},
+ \qquad
+ \Lambda=\begin{bmatrix}8&0&0\\0&2&0\\0&0&2\end{bmatrix}.
+\]
+归一化后 $Q^{\mathsf T}Q=I$. 逐列有 $AQ=Q\Lambda$, 因此谱分解为 $A=Q\Lambda Q^{\mathsf T}$.
+
+\medskip
+\practiceheading
+\begin{practice}
+\item 求 $A=\begin{bmatrix}4&0&2\\0&1&0\\2&0&4\end{bmatrix}$ 的谱分解 $A=Q\Lambda Q^{\mathsf T}$.
+\item 求 $A=\begin{bmatrix}2&1&1\\1&2&1\\1&1&2\end{bmatrix}$ 的谱分解. 在二重特征值的特征空间中找一组标准正交基.
+\end{practice}
+
+\clearpage
+\section{复正规矩阵的谱分解}
+给定复矩阵
+\[
+ A=\begin{bmatrix}1+i&1\\-1&1+i\end{bmatrix}.
+\]
+求酉矩阵 $U$ 和对角矩阵 $\Lambda$, 使 $U^*AU=\Lambda$. 这里 $U^*$ 表示共轭转置.
+
+\medskip
+\noindent\textbf{Step 1. 验证正规性, 求特征值.}\par
+直接相乘可得
+\[
+ A^*A=AA^*=\begin{bmatrix}3&-2i\\2i&3\end{bmatrix},
+\]
+所以 $A$ 是正规矩阵. 解 $(t-1-i)^2+1=0$, 得到 $\lambda_1=1+2i$, $\lambda_2=1$.
+
+\medskip
+\noindent\textbf{Step 2. 求特征向量.}\par
+解 $(A-\lambda_1I)x=0$ 得 $x_2=ix_1$, 可取 $v_1=(1,i)^{\mathsf T}$.
+解 $(A-\lambda_2I)x=0$ 得 $x_2=-ix_1$, 可取 $v_2=(1,-i)^{\mathsf T}$.
+两向量在复内积下正交, 因为 $v_1^*v_2=1+(-i)(-i)=0$.
+
+\medskip
+\noindent\textbf{Step 3. 归一化, 排成 $U$.}\par
+两个向量的长度都是 $\sqrt{2}$. 归一化后按列排成 $U$.
+\[
+ U=\frac{1}{\sqrt{2}}\begin{bmatrix}1&1\\i&-i\end{bmatrix},
+ \qquad
+ \Lambda=\begin{bmatrix}1+2i&0\\0&1\end{bmatrix}.
+\]
+因为 $U^*U=I$ 且 $AU=U\Lambda$, 所以 $U^*AU=\Lambda$, 谱分解为 $A=U\Lambda U^*$.
+
+\medskip
+\practiceheading
+\begin{practice}
+\item 验证 $A=\begin{bmatrix}2+i&1&1\\1&2+i&1\\1&1&2+i\end{bmatrix}$ 是正规矩阵, 再求酉对角化 $A=U\Lambda U^*$.
+\item 求 $A=\begin{bmatrix}3&-i&-2\\i&3&-2i\\-2&2i&2\end{bmatrix}$ 的酉对角化. 写出三个单位特征向量, 并用复内积验算正交性.
+\end{practice}
+
+\clearpage
+\section{合同标准型}
+给定实对称矩阵
+\[
+ A=\begin{bmatrix}2&2&2\\2&1&3\\2&3&1\end{bmatrix}.
+\]
+求合同标准型 $D=\operatorname{diag}(I_p,-I_q,O_r)$ 和可逆矩阵 $P$, 使 $A=P^{\mathsf T}DP$.
+
+把 $x^{\mathsf T}Ax$ 展开, 先把含 $x_1$ 的项配成一个平方.
+\[
+ \begin{aligned}
+ x^{\mathsf T}Ax
+ &=2x_1^2+4x_1x_2+4x_1x_3+x_2^2+6x_2x_3+x_3^2\\
+ &=2(x_1+x_2+x_3)^2-x_2^2+2x_2x_3-x_3^2\\
+ &=\bigl(\sqrt{2}(x_1+x_2+x_3)\bigr)^2-(x_2-x_3)^2.
+ \end{aligned}
+\]
+把两个平方里的线性式分别记作 $y_1,y_2$, 再补一个 $y_3=x_3$, 使三个新坐标可以逐个换回原坐标.
+于是 $y=Px$, 其中
+\[
+ P=\begin{bmatrix}\sqrt{2}&\sqrt{2}&\sqrt{2}\\0&1&-1\\0&0&1\end{bmatrix}.
+\]
+$P$ 是对角元都非零的上三角矩阵, 所以可逆. 现在二次型为 $y_1^2-y_2^2$, $y_3^2$ 的系数为 $0$. 因此
+\[
+ D=\begin{bmatrix}1&0&0\\0&-1&0\\0&0&0\end{bmatrix},
+ \qquad A=P^{\mathsf T}DP.
+\]
+
+\paragraph{备注.} 在合同标准型 $D=\operatorname{diag}(I_p,-I_q,O_r)$ 里, $p$ 和 $q$ 分别是正惯性指数和负惯性指数.
+本题有一个正平方项和一个负平方项, 所以 $p=q=1$, 零块大小为 $r=1$.
+由 Sylvester 惯性定律, 换一种配方只会改变所用的坐标, 这三个数保持不变.
+
+\medskip
+\practiceheading
+\begin{practice}
+\item 对 $A=\begin{bmatrix}2&1&1\\1&0&1\\1&1&0\end{bmatrix}$, 求合同标准型 $D$ 和可逆矩阵 $P$, 使 $A=P^{\mathsf T}DP$.
+\item 对 $A=\begin{bmatrix}0&2&1\\2&0&1\\1&1&2\end{bmatrix}$, 从二次型出发用平方差配方, 求 $A=P^{\mathsf T}DP$.
+\end{practice}
+
+\clearpage
+\section{二次型的惯性指数}
+设 $V=\mathbb R^{2\times2}$. 对 $X,Y\in V$, 定义
+\[
+ \beta(X,Y)=\operatorname{tr}\bigl(X\operatorname{Adj}(Y)\bigr),
+\]
+其中 $\operatorname{Adj}(Y)$ 是 $Y$ 的伴随矩阵. 求对应二次型 $q(X)=\beta(X,X)$ 的正惯性指数和负惯性指数和零块大小.
+
+\medskip
+\noindent\textbf{Step 1. 选一组基, 写出双线性型的矩阵.}\par
+取有序基 $(F_1,F_2,F_3,F_4)=(E_{11},E_{22},E_{12},E_{21})$, 其中 $E_{ij}$ 只有第 $(i,j)$ 项是 $1$.
+直接计算 $G_{ij}=\operatorname{tr}\bigl(F_i\operatorname{Adj}(F_j)\bigr)$, 得到
+\[
+ G=\begin{bmatrix}
+  0&1&0&0\\
+  1&0&0&0\\
+  0&0&0&-1\\
+  0&0&-1&0
+ \end{bmatrix}.
+\]
+若 $x,y$ 分别是 $X,Y$ 在这组基下的坐标, 则 $\beta(X,Y)=x^{\mathsf T}Gy$.
+从矩阵直接看出 $G^{\mathsf T}=G$, 所以 $\beta$ 是对称的. 取 $Y=X$, 得 $q(X)=x^{\mathsf T}Gx$.
+
+\medskip
+\noindent\textbf{Step 2. 从 $G$ 的特征值读出惯性指数.}\par
+$G$ 的两个二阶对角块分别是 $\begin{bmatrix}0&1\\1&0\end{bmatrix}$ 和
+$\begin{bmatrix}0&-1\\-1&0\end{bmatrix}$. 每个块的特征值都是 $1,-1$.
+因为 $G$ 是实对称矩阵, 可以正交对角化, 所以合同标准型为 $D=\operatorname{diag}(1,1,-1,-1)$.
+正惯性指数和负惯性指数各为 $2$, 零块大小为 $0$.
+
+\medskip
+\practiceheading
+\begin{practice}
+\item 在 $V=\mathbb R^{2\times2}$ 上令 $\beta(X,Y)=\operatorname{tr}(XY)$. 在基 $(E_{11},E_{22},E_{12},E_{21})$ 下写出 $\beta$ 的矩阵, 求 $q(X)=\beta(X,X)$ 的惯性指数.
+\item 在次数不超过 $2$ 的实多项式空间上, 定义 $\beta(p,q)=p(0)q(1)+p(1)q(0)$. 用基 $(1,t,t^2)$ 写出它的矩阵, 求对应二次型的正惯性指数, 负惯性指数和零块大小.
+\end{practice}
+
+\clearpage
+\section{内积空间的正交化}
+\begingroup
+\setlength{\abovedisplayskip}{5pt}
+\setlength{\belowdisplayskip}{5pt}
+\setlength{\abovedisplayshortskip}{3pt}
+\setlength{\belowdisplayshortskip}{3pt}
+在 $[-1,1]$ 上, 设 $\mathcal P_3$ 是次数不超过 $3$ 的实多项式空间, 内积为
+\[
+ \langle f,g\rangle=\int_{-1}^1 |x|f(x)g(x)\,dx.
+\]
+按 $1,x,x^2,x^3$ 的顺序做 Gram--Schmidt 正交化, 求一组标准正交基.
+权函数只在 $x=0$ 处为零, 所以每个非零多项式的长度平方都大于 $0$.
+
+\medskip
+\noindent\textbf{Step 1. 算需要用到的积分.}\par
+记 $m_j=\int_{-1}^1 |x|x^j\,dx$. 奇数次矩都是 $0$.
+偶数次矩可写成 $m_{2k}=2\int_0^1 x^{2k+1}\,dx=1/(k+1)$. 所以
+\[
+ m_0=1,\qquad m_2=\frac12,\qquad m_4=\frac13,\qquad m_6=\frac14.
+\]
+
+\medskip
+\noindent\textbf{Step 2. 依次减去投影.}\par
+$1$ 与 $x$ 已经垂直. 偶次项只需减去它在 $1$ 上的投影, 奇次项只需减去它在 $x$ 上的投影.
+得到四个互相垂直的多项式
+\[
+ u_0=1,\qquad u_1=x,\qquad
+ u_2=x^2-\frac{m_2}{m_0},\qquad
+ u_3=x^3-\frac{m_4}{m_2}x.
+\]
+
+\medskip
+\noindent\textbf{Step 3. 回代并归一化.}\par
+代入 Step 1 的值, 得 $u_2=x^2-\frac12$, $u_3=x^3-\frac23x$.
+四个多项式的长度平方依次为
+\[
+ 1,\qquad \frac12,\qquad
+ \frac13-\frac14=\frac1{12},\qquad
+ \frac14-\frac29=\frac1{36}.
+\]
+分别除以对应的长度, 得到标准正交基 $(q_0,q_1,q_2,q_3)$, 其中
+\[
+ (q_0,q_1,q_2,q_3)
+ =\bigl(1,\quad \sqrt{2}\,x,\quad \sqrt{3}(2x^2-1),\quad 6x^3-4x\bigr).
+\]
+
+\medskip
+\noindent\textbf{Step 4. 用标准正交基表示原来的多项式.}\par
+矩阵 $R$ 的每列是一个原多项式的展开系数. 例如, $x^2=\frac12q_0+\frac{1}{2\sqrt3}q_2$ 给出第 3 列.
+\[
+ R=\begin{bmatrix}
+  1&0&\frac12&0\\
+  0&\frac1{\sqrt2}&0&\frac{2}{3\sqrt2}\\
+  0&0&\frac1{2\sqrt3}&0\\
+  0&0&0&\frac16
+ \end{bmatrix},
+ \qquad (q_0,q_1,q_2,q_3)\cdot R=(1,x,x^2,x^3).
+\]
+
+\medskip
+\practiceheading
+\begin{practice}
+\item 设 $V=\mathbb R^{2\times2}$, 内积为 $\langle A,B\rangle=\operatorname{tr}(A^{\mathsf T}MB)$, 其中 $M=\begin{bmatrix}1&1\\1&3\end{bmatrix}$.
+  按矩阵单位 $E_{11},E_{12},E_{21},E_{22}$ 的顺序做 Gram--Schmidt 正交化, 求一组标准正交基.
+\item 在 $\mathcal P_2$ 上取 $\langle f,g\rangle=f(-1)g(-1)+f(0)g(0)+f(1)g(1)$. 按 $1,x,x^2$ 的顺序求一组标准正交基.
+\end{practice}
+\endgroup
+
+\clearpage
+\section{薄 QR 分解}
+\paragraph{$A=QR$ 的解释.} 把 $A$ 的列从左往右表示成 $Q$ 的列的线性组合, 其中 $Q$ 的列是标准正交的.
+$R$ 的第 $j$ 列就是表示 $A$ 的第 $j$ 列时用到的系数.
+
+给定
+\[
+ A=\begin{bmatrix}1&2\\1&0\\0&1\end{bmatrix}=[a_1\mid a_2].
+\]
+求 $A=QR$, 其中 $Q$ 的两列是单位正交向量, $R$ 是对角元为正的上三角矩阵.
+
+\medskip
+\noindent\textbf{Step 1. 把第一列归一化.}\par
+第一列的长度为 $r_{11}=\sqrt{2}$, 所以 $q_1=(1,1,0)^{\mathsf T}/\sqrt{2}$.
+
+\medskip
+\noindent\textbf{Step 2. 从第二列减去它在 $q_1$ 方向上的投影.}\par
+先算投影系数 $r_{12}=q_1^{\mathsf T}a_2=\sqrt{2}$. 从 $a_2$ 中减去这部分, 得到
+\[
+ a_2-r_{12}q_1=(2,0,1)^{\mathsf T}-(1,1,0)^{\mathsf T}=(1,-1,1)^{\mathsf T}.
+\]
+剩下的向量与 $q_1$ 垂直, 长度为 $r_{22}=\sqrt{3}$. 归一化后得到 $q_2=(1,-1,1)^{\mathsf T}/\sqrt{3}$.
+
+\medskip
+\noindent\textbf{Step 3. 把 $q_1,q_2$ 排成 $Q$, 把系数填入 $R$.}\par
+刚才的两步给出 $a_1=r_{11}q_1$, $a_2=r_{12}q_1+r_{22}q_2$.
+把这两组系数按列写下, 得到
+\[
+ Q=\begin{bmatrix}
+  1/\sqrt{2}&1/\sqrt{3}\\
+  1/\sqrt{2}&-1/\sqrt{3}\\
+  0&1/\sqrt{3}
+ \end{bmatrix},
+ \qquad
+ R=\begin{bmatrix}\sqrt{2}&\sqrt{2}\\0&\sqrt{3}\end{bmatrix}.
+\]
+因此 $Q^{\mathsf T}Q=I_2$, $QR=A$.
+
+\medskip
+\practiceheading
+\begin{practice}
+\item 用 Gram--Schmidt 求 $\begin{bmatrix}1&2\\0&1\\1&0\end{bmatrix}$ 的薄 QR 分解.
+\item 求 $\begin{bmatrix}1&1\\1&0\\0&1\\0&1\end{bmatrix}=QR$, 其中 $Q$ 有两列, $R$ 的对角元为正.
+\end{practice}
+
+\clearpage
+\section{宽矩阵的 QR 分解}
+给定
+\[
+ A=\begin{bmatrix}1&2&1\\1&0&3\end{bmatrix}=[a_1\mid a_2\mid a_3].
+\]
+求 $A=QR$, 其中 $Q$ 是 $2\times2$ 正交矩阵, $R$ 是 $2\times3$ 上梯形矩阵.
+
+\medskip
+\noindent\textbf{Step 1. 用前两列找齐两个正交方向.}\par
+归一化第一列, 得 $q_1=(1,1)^{\mathsf T}/\sqrt{2}$.
+第二列在 $q_1$ 上的投影系数是 $\sqrt{2}$. 减去投影后剩下
+$(2,0)^{\mathsf T}-(1,1)^{\mathsf T}=(1,-1)^{\mathsf T}$, 归一化得到 $q_2=(1,-1)^{\mathsf T}/\sqrt{2}$.
+
+\medskip
+\noindent\textbf{Step 2. 第三列只需求坐标.}\par
+两个方向已构成 $\mathbb R^2$ 的一组标准正交基. 对第三列 $a_3=(1,3)^{\mathsf T}$, 算两个内积
+$q_1^{\mathsf T}a_3=2\sqrt{2}$, $q_2^{\mathsf T}a_3=-\sqrt{2}$, 把它们填进 $R$ 的第 3 列.
+因此
+\[
+ Q=\frac{1}{\sqrt{2}}\begin{bmatrix}1&1\\1&-1\end{bmatrix},
+ \qquad
+ R=\begin{bmatrix}\sqrt{2}&\sqrt{2}&2\sqrt{2}\\0&\sqrt{2}&-\sqrt{2}\end{bmatrix}.
+\]
+
+\medskip
+\practiceheading
+\begin{practice}
+\item 求 $\begin{bmatrix}1&1&2\\0&1&-1\end{bmatrix}$ 的 QR 分解. 算出 $Q$ 后, 用内积填写 $R$ 的第 3 列.
+\item 对 $\begin{bmatrix}1&2&0&1\\1&2&1&-1\end{bmatrix}$ 从左到右做 QR 分解. 哪一列产生第二个正交方向?
+\end{practice}
+
+\clearpage
+\section{秩不足矩阵的 QR 分解}
+给定
+\[
+ A=\begin{bmatrix}1&2&2\\1&2&0\\0&0&1\end{bmatrix}=[a_1\mid a_2\mid a_3].
+\]
+从左到右处理各列, 求 $A=QR$. $Q$ 只保留计算中找到的正交方向.
+
+\medskip
+\noindent\textbf{Step 1. 用第一列得到 $q_1$.}\par
+归一化 $a_1$, 得 $q_1=(1,1,0)^{\mathsf T}/\sqrt{2}$.
+
+\medskip
+\noindent\textbf{Step 2. 第二列已经能由 $q_1$ 表示.}\par
+因为 $a_2=2a_1$, 它在 $q_1$ 上的投影系数是 $2\sqrt{2}$, 减去投影后余量为 $0$.
+把系数 $2\sqrt{2}$ 记入 $R$ 的第 2 列, 然后继续看第三列.
+
+\medskip
+\noindent\textbf{Step 3. 从第三列得到一个新方向.}\par
+$q_1^{\mathsf T}a_3=\sqrt{2}$, 减去投影后得到 $(1,-1,1)^{\mathsf T}$.
+
+这个向量的长度为 $\sqrt{3}$, 因此 $q_2=(1,-1,1)^{\mathsf T}/\sqrt{3}$.
+最后得到两个正交方向, 所以 $A$ 的秩为 $2$, 且
+\[
+ Q=\begin{bmatrix}
+  1/\sqrt{2}&1/\sqrt{3}\\
+  1/\sqrt{2}&-1/\sqrt{3}\\
+  0&1/\sqrt{3}
+ \end{bmatrix},
+ \qquad
+ R=\begin{bmatrix}\sqrt{2}&2\sqrt{2}&\sqrt{2}\\0&0&\sqrt{3}\end{bmatrix}.
+\]
+
+\medskip
+\practiceheading
+\begin{practice}
+\item 对 $\begin{bmatrix}0&1&2\\0&1&0\\0&0&1\end{bmatrix}$ 求 $A=QR$, $Q$ 只保留计算中得到的正交方向.
+\item 对 $\begin{bmatrix}1&0&2\\1&0&2\\0&0&0\\1&0&2\end{bmatrix}$ 求紧凑的 $A=QR$, 并写出 $Q$ 和 $R$ 的大小.
+\end{practice}
+
+\clearpage
+\section{正交投影矩阵}
+给定三个列向量
+\[
+ a_1=\begin{bmatrix}1\\1\\0\end{bmatrix},\qquad
+ a_2=\begin{bmatrix}1\\0\\1\end{bmatrix},\qquad
+ a_3=\begin{bmatrix}2\\1\\1\end{bmatrix}.
+\]
+求投影到它们所张成的空间 $W$ 的正交投影矩阵 $P$.
+
+\medskip
+\noindent\textbf{Step 1. 取 $W$ 的一组基.}\par
+前两个向量线性无关, 而 $a_3=a_1+a_2$. 所以取 $B=[a_1\mid a_2]$, 它的两列就是 $W$ 的一组基.
+
+\medskip
+\noindent\textbf{Step 2. 用正规方程求投影.}\par
+给定任意向量 $b$, 它在 $W$ 上的投影可以写成 $Bc$. 要使残差 $b-Bc$ 与 $W$ 垂直, 就要有
+$B^{\mathsf T}(b-Bc)=0$. 因此
+\[
+ c=(B^{\mathsf T}B)^{-1}B^{\mathsf T}b,\qquad
+ Pb=Bc=B(B^{\mathsf T}B)^{-1}B^{\mathsf T}b.
+\]
+这里
+\[
+ B^{\mathsf T}B=\begin{bmatrix}2&1\\1&2\end{bmatrix},
+ \qquad
+ (B^{\mathsf T}B)^{-1}=\frac13\begin{bmatrix}2&-1\\-1&2\end{bmatrix}.
+\]
+代入得到
+\[
+ P=B(B^{\mathsf T}B)^{-1}B^{\mathsf T}
+   =\frac13\begin{bmatrix}2&1&1\\1&2&-1\\1&-1&2\end{bmatrix}.
+\]
+
+\paragraph{验算.} $P$ 是对称矩阵, 并且 $Pa_1=a_1$, $Pa_2=a_2$. 列空间里的向量投影后保持原样.
+
+\medskip
+\practiceheading
+\begin{practice}
+\item 求到 $\operatorname{span}\bigl\{(1,0,1)^{\mathsf T},(0,1,1)^{\mathsf T},(1,1,2)^{\mathsf T}\bigr\}$ 的正交投影矩阵.
+\item 求到 $\operatorname{span}\bigl\{(1,-1,2)^{\mathsf T},(-2,2,-4)^{\mathsf T}\bigr\}$ 的正交投影矩阵, 再求 $(1,2,1)^{\mathsf T}$ 在该空间上的投影.
+\end{practice}
+
+\clearpage
+\section{奇异值分解}
+给定
+\[
+ A=\begin{bmatrix}2&2\\1&0\\0&1\end{bmatrix}.
+\]
+求奇异值分解 $A=U\Sigma V^{\mathsf T}$.
+
+\medskip
+\noindent\textbf{Step 1. 对 $A^{\mathsf T}A$ 做谱分解.}\par
+先算
+\[
+ A^{\mathsf T}A=\begin{bmatrix}5&4\\4&5\end{bmatrix}.
+\]
+特征值为 $9$ 和 $1$, 对应的单位特征向量为
+$v_1=(1,1)^{\mathsf T}/\sqrt{2}$ 和 $v_2=(1,-1)^{\mathsf T}/\sqrt{2}$.
+把特征值开平方, 得到奇异值 $\sigma_1=3$, $\sigma_2=1$.
+
+\medskip
+\noindent\textbf{Step 2. 由 $Av_i=\sigma_i u_i$ 求左奇异向量.}\par
+把两个 $v_i$ 分别乘以 $A$, 再除以对应的奇异值.
+\[
+ u_1=\frac{Av_1}{3}=\frac{1}{3\sqrt{2}}\begin{bmatrix}4\\1\\1\end{bmatrix},
+ \qquad
+ u_2=Av_2=\frac{1}{\sqrt{2}}\begin{bmatrix}0\\1\\-1\end{bmatrix}.
+\]
+要写出完整的 $U$, 再补一个单位向量 $u_3$. 解 $A^{\mathsf T}u_3=0$,
+可取 $u_3=(-1,2,2)^{\mathsf T}/3$. 它与 $A$ 的列空间垂直, 因此也与 $u_1,u_2$ 垂直.
+
+\medskip
+\noindent\textbf{Step 3. 按奇异值的顺序排好各列.}\par
+\[
+ U=[u_1\mid u_2\mid u_3],\qquad
+ \Sigma=\begin{bmatrix}3&0\\0&1\\0&0\end{bmatrix},\qquad
+ V=[v_1\mid v_2]=\frac{1}{\sqrt{2}}\begin{bmatrix}1&1\\1&-1\end{bmatrix}.
+\]
+$U,V$ 都是正交矩阵. 逐列核对 $AV=[3u_1\mid u_2]=U\Sigma$, 再右乘 $V^{\mathsf T}$, 即得 $A=U\Sigma V^{\mathsf T}$.
+
+\medskip
+\practiceheading
+\begin{practice}
+\item 求 $A=\begin{bmatrix}1&1\\1&-1\\2&2\end{bmatrix}$ 的完整奇异值分解 $A=U\Sigma V^{\mathsf T}$. 把非零奇异值按从大到小排列.
+\item 求 $\begin{bmatrix}1&2&0\\2&4&0\end{bmatrix}$ 的完整奇异值分解. 注意零奇异值对应的位置及两侧正交基的补全.
+\end{practice}
+
+\clearpage
+\section{极分解}
+给定
+\[
+ A=\begin{bmatrix}0&0&2\\2&1&0\\1&2&0\end{bmatrix}.
+\]
+求右极分解 $A=QH$, 其中 $Q$ 是正交矩阵, $H$ 是实对称正定矩阵.
+
+\medskip
+\noindent\textbf{Step 1. 求正定因子 $H$.}\par
+由 $A=QH$ 得 $A^{\mathsf T}A=HQ^{\mathsf T}QH=H^2$. 本题有
+\[
+ A^{\mathsf T}A=\begin{bmatrix}5&4&0\\4&5&0\\0&0&4\end{bmatrix}.
+\]
+左上角的二阶块与第 23 题的 $A^{\mathsf T}A$ 相同. 它的两个特征值 $9,1$ 开平方后为 $3,1$.
+第三个方向上的特征值为 $4$, 开平方后为 $2$. 用同一组特征向量写回矩阵, 得
+\[
+ H=\begin{bmatrix}2&1&0\\1&2&0\\0&0&2\end{bmatrix}.
+\]
+
+\medskip
+\noindent\textbf{Step 2. 求正交因子 $Q$.}\par
+在 $A=QH$ 的右边乘 $H^{-1}$, 得到
+\[
+ Q=AH^{-1}=
+ \begin{bmatrix}0&0&2\\2&1&0\\1&2&0\end{bmatrix}
+ \begin{bmatrix}2/3&-1/3&0\\-1/3&2/3&0\\0&0&1/2\end{bmatrix}
+ =\begin{bmatrix}0&0&1\\1&0&0\\0&1&0\end{bmatrix}.
+\]
+$Q$ 把三个坐标轴依次送到下一个, 因此 $Q^{\mathsf T}Q=I_3$. 乘回可验算 $QH=A$.
+
+\medskip
+\practiceheading
+\begin{practice}
+\item 求 $A=\begin{bmatrix}0&-1&-1\\-1&0&-1\\-1&-1&0\end{bmatrix}$ 的右极分解 $A=QH$, 其中 $Q$ 正交, $H$ 对称正定.
+\item 求 $A=\begin{bmatrix}1&2&1\\1&1&2\\2&1&1\end{bmatrix}$ 的右极分解 $A=QH$, 并验算 $H^2=A^{\mathsf T}A$.
+\end{practice}
+
+\clearpage
+\section{矩阵的拟逆}
+求第 23 题矩阵
+\[
+ A=\begin{bmatrix}2&2\\1&0\\0&1\end{bmatrix}
+\]
+的 Moore--Penrose 拟逆 $A^\dagger$.
+
+\medskip
+\noindent\textbf{Step 1. 写出 $\Sigma^\dagger$.}\par
+沿用 $A=U\Sigma V^{\mathsf T}$, 将 $\Sigma$ 中的非零奇异值取倒数, 再把矩阵的行数和列数对调.
+\[
+ \Sigma=\begin{bmatrix}3&0\\0&1\\0&0\end{bmatrix},
+ \qquad
+ \Sigma^\dagger=\begin{bmatrix}1/3&0&0\\0&1&0\end{bmatrix}.
+\]
+
+\medskip
+\noindent\textbf{Step 2. 算出 $A^\dagger=V\Sigma^\dagger U^{\mathsf T}$.}\par
+对输入 $b$, 从右往左算. 先用 $U^{\mathsf T}b$ 读出 $b$ 在左奇异向量基下的坐标, 再乘 $\Sigma^\dagger$,
+最后用所得系数把 $V$ 的列组合起来.
+用第 23 题的奇异向量计算得
+\[
+ \begin{aligned}
+ A^\dagger
+ &=\frac13v_1u_1^{\mathsf T}+v_2u_2^{\mathsf T}\\
+ &=\frac1{18}\begin{bmatrix}4&1&1\\4&1&1\end{bmatrix}
+   +\frac12\begin{bmatrix}0&1&-1\\0&-1&1\end{bmatrix}\\
+ &=\frac19\begin{bmatrix}2&5&-4\\2&-4&5\end{bmatrix}.
+ \end{aligned}
+\]
+乘回去可验算 $A^\dagger A=I_2$. 对任意 $b\in\mathbb R^3$, $A^\dagger b$ 就是 $Ax=b$ 的最小二乘解.
+
+\medskip
+\practiceheading
+\begin{practice}
+\item 求 $A=\begin{bmatrix}1&1\\1&-1\\0&2\end{bmatrix}$ 的 Moore--Penrose 拟逆. 用 $A^\dagger A=I_2$ 验算.
+\item 沿用 Ex 23-2的矩阵 $\begin{bmatrix}1&2&0\\2&4&0\end{bmatrix}$, 用 SVD 求它的 Moore--Penrose 拟逆.
+\end{practice}
+
+\clearpage
+\section{最小二乘法-1}
+用最小二乘法解方程 $Ax=b$, 其中
+\[
+ A=\begin{bmatrix}1&1&0\\0&1&1\\0&0&1\\1&0&1\end{bmatrix},
+ \qquad b=\begin{bmatrix}1\\5\\1\\5\end{bmatrix}.
+\]
+求最小二乘解, 给出列空间中离 $b$ 最近的向量, 最后求残差 $b-A\widehat x$.
+
+先看 $Ax=b$. 由前三行依次可得 $x_3=1$, $x_2=4$, $x_1=-3$.
+但第四行要求 $x_1+x_3=5$, 所以原方程无解.
+
+写出正规方程 $A^{\mathsf T}Ax=A^{\mathsf T}b$.
+\[
+ \begin{bmatrix}2&1&1\\1&2&1\\1&1&3\end{bmatrix}
+ \begin{bmatrix}x_1\\x_2\\x_3\end{bmatrix}
+ =\begin{bmatrix}6\\6\\11\end{bmatrix}.
+\]
+前两式相减得到 $x_1=x_2$. 剩下 $3x_1+x_3=6$ 和 $2x_1+3x_3=11$.
+消去 $x_3$ 得到 $7x_1=7$, 再代回得到 $x_2=1$ 和 $x_3=3$.
+因此最小二乘解和列空间中离 $b$ 最近的向量分别为
+\[
+ \widehat x=\begin{bmatrix}1\\1\\3\end{bmatrix},
+ \qquad A\widehat x=\begin{bmatrix}2\\4\\3\\4\end{bmatrix}.
+\]
+最后求残差 $b-A\widehat x=(-1,1,-2,1)^{\mathsf T}$. 它与 $A$ 的三列都垂直, 可以用来验算.
+
+\medskip
+\practiceheading
+\begin{practice}
+\item 对 $A=\begin{bmatrix}1&1\\1&0\\0&1\end{bmatrix}$ 及 $b=(2,0,0)^{\mathsf T}$, 用正规方程求 $\widehat x$, 再求残差 $b-A\widehat x$.
+\item 对 $A=\begin{bmatrix}1&0&0\\1&1&0\\0&1&1\\0&0&1\end{bmatrix}$ 及 $b=(1,1,2,1)^{\mathsf T}$, 求最小二乘解, 列空间中离 $b$ 最近的向量和残差.
+\end{practice}
+
+\clearpage
+\section{最小二乘法-2}
+给定
+\[
+ A=\begin{bmatrix}1&0&1&0\\1&0&1&0\\0&1&0&1\end{bmatrix},
+ \qquad b=\begin{bmatrix}1\\3\\2\end{bmatrix}.
+\]
+求出全部最小二乘解. 分别用正规方程和拟逆求长度最短的解, 对照两种方法的结果.
+
+\medskip
+\noindent\textbf{方法一. 解正规方程, 再选最短的解.}\par
+$A$ 的前两行相同, $Ax$ 的前两项一定相等. $b$ 的前两项分别是 $1$ 和 $3$, 所以 $Ax=b$ 无解.
+要使 $Ax$ 离 $b$ 最近, 残差 $b-Ax$ 应与 $A$ 的每一列垂直. 左乘 $A^{\mathsf T}$ 后得到正规方程
+\[
+ A^{\mathsf T}Ax=A^{\mathsf T}b,\qquad
+ \begin{bmatrix}
+  2&0&2&0\\
+  0&1&0&1\\
+  2&0&2&0\\
+  0&1&0&1
+ \end{bmatrix}x
+ =
+ \begin{bmatrix}4\\2\\4\\2\end{bmatrix}.
+\]
+其中只有两个独立的方程, 即 $x_1+x_3=2$ 和 $x_2+x_4=2$.
+令 $x_3=s$, $x_4=t$, 两个参数都可以任取, 所以正规方程有无穷多个解. 通解为
+\[
+ x=\begin{bmatrix}2-s\\2-t\\s\\t\end{bmatrix},
+ \qquad s,t\in\mathbb R.
+\]
+这些都是最小二乘解. 它们给出的 $Ax$ 都是 $(2,2,2)^{\mathsf T}$, 残差都是 $(-1,1,0)^{\mathsf T}$.
+
+当最小二乘解有无穷多个时, 有时我们希望选出长度最小的那个. 本题从通解算出长度的平方, 再配方.
+\[
+ \lVert x\rVert_2^2=(2-s)^2+(2-t)^2+s^2+t^2
+ =2(s-1)^2+2(t-1)^2+4.
+\]
+所以 $s=t=1$ 时长度最短, 得到 $x_{\min}=(1,1,1,1)^{\mathsf T}$.
+
+\medskip
+\noindent\textbf{方法二. 用 SVD 求 $A^\dagger b$.}\par
+先算 $AA^{\mathsf T}=\begin{bmatrix}2&2&0\\2&2&0\\0&0&2\end{bmatrix}$.
+它的特征值是 $4,2,0$, 所以非零奇异值是 $\sigma_1=2$, $\sigma_2=\sqrt{2}$.
+对应的单位左奇异向量是 $u_1=(1,1,0)^{\mathsf T}/\sqrt{2}$ 和 $u_2=(0,0,1)^{\mathsf T}$.
+由 $v_i=A^{\mathsf T}u_i/\sigma_i$ 得到
+\[
+ v_1=\frac{1}{\sqrt{2}}\begin{bmatrix}1\\0\\1\\0\end{bmatrix},\qquad
+ v_2=\frac{1}{\sqrt{2}}\begin{bmatrix}0\\1\\0\\1\end{bmatrix}.
+\]
+拟逆只使用非零奇异值对应的项. 因为 $u_1^{\mathsf T}b=2\sqrt{2}$, $u_2^{\mathsf T}b=2$, 所以
+\[
+ A^\dagger b=\frac{u_1^{\mathsf T}b}{2}v_1
+             +\frac{u_2^{\mathsf T}b}{\sqrt{2}}v_2
+            =\sqrt{2}v_1+\sqrt{2}v_2
+            =\begin{bmatrix}1\\1\\1\\1\end{bmatrix}.
+\]
+两种方法得到同一个最短解. 正规方程先给出全部解, 再通过配方选出最短的一个.
+拟逆直接给出落在 $\operatorname{span}(v_1,v_2)=(\ker A)^\perp$ 中的最小二乘解.
+
+\medskip
+\practiceheading
+\begin{practice}
+\item 对 $A=\begin{bmatrix}1&1&0\\0&0&1\\1&1&1\end{bmatrix}$ 及 $b=(1,2,1)^{\mathsf T}$, 用正规方程写出全部最小二乘解, 并求其中长度最短的一个.
+\item 对 $A=\begin{bmatrix}1&0&1&0\\0&1&0&1\\1&0&1&0\end{bmatrix}$ 及 $b=(0,3,4)^{\mathsf T}$, 分别用正规方程和拟逆求长度最短的最小二乘解.
+\end{practice}
+
+\clearpage
+\section*{练习题答案}
+\addcontentsline{toc}{section}{练习题答案}
+\markboth{练习题答案}{练习题答案}
+
+\noindent\textbf{Ex 1-1.}
+\[
+ H_A=\begin{bmatrix}1&2&0&1&3\\0&0&1&1&1\\0&0&0&0&0\end{bmatrix}.
+\]
+零空间和列空间的一组基分别是下面两个矩阵的列.
+\[
+ B_N=\begin{bmatrix}-2&-1&-3\\1&0&0\\0&-1&-1\\0&1&0\\0&0&1\end{bmatrix},
+ \qquad B_C=\begin{bmatrix}1&0\\2&1\\1&1\end{bmatrix}.
+\]
+
+\noindent\textbf{Ex 1-2.}
+主元列为第 2 列和第 4 列, 列关系为 $a_1=0$, $a_3=2a_2$, $a_5=a_2+a_4$.
+\[
+ H_A=\begin{bmatrix}0&1&2&0&1\\0&0&0&1&1\\0&0&0&0&0\end{bmatrix}.
+\]
+零空间和列空间的一组基分别是下面两个矩阵的列.
+\[
+ B_N=\begin{bmatrix}1&0&0\\0&-2&-1\\0&1&0\\0&0&-1\\0&0&1\end{bmatrix},
+ \qquad B_C=\begin{bmatrix}1&0\\2&1\\1&1\end{bmatrix}.
+\]
+
+\noindent\textbf{Ex 2-1.}
+\[
+ L=\begin{bmatrix}1&0&0\\2&1&0\\-1&1&1\end{bmatrix},
+ \qquad U=\begin{bmatrix}2&1&0\\0&3&3\\0&0&1\end{bmatrix}.
+\]
+
+\noindent\textbf{Ex 2-2.}
+\[
+ L=\begin{bmatrix}1&0&0\\-1&1&0\\2&1&1\end{bmatrix},
+ \qquad U=\begin{bmatrix}3&0&2\\0&2&1\\0&0&2\end{bmatrix}.
+\]
+消元乘子分别填在 $L_{21}=-1$, $L_{31}=2$, $L_{32}=1$.
+
+\noindent\textbf{Ex 3-1.}
+\[
+ P=\begin{bmatrix}0&1&0\\1&0&0\\0&0&1\end{bmatrix},\qquad
+ L=\begin{bmatrix}1&0&0\\0&1&0\\\frac12&\frac12&1\end{bmatrix},\qquad
+ U=\begin{bmatrix}2&3&1\\0&1&2\\0&0&-\frac32\end{bmatrix}.
+\]
+
+\noindent\textbf{Ex 3-2.}
+\[
+ P=\begin{bmatrix}1&0&0\\0&0&1\\0&1&0\end{bmatrix},\qquad
+ L=\begin{bmatrix}1&0&0\\-1&1&0\\2&0&1\end{bmatrix},\qquad
+ U=\begin{bmatrix}1&2&0\\0&2&2\\0&0&1\end{bmatrix}.
+\]
+换行后, 第一列已记录的两个乘子排列为 $L_{21}=-1$, $L_{31}=2$.
+
+\noindent\textbf{Ex 4-1.}
+\[G=\begin{bmatrix}3&0&0\\1&2&0\\-1&1&2\end{bmatrix}.\]
+
+\noindent\textbf{Ex 4-2.}
+\[
+ L=\begin{bmatrix}1&0&0\\-\frac12&1&0\\\frac12&\frac12&1\end{bmatrix},\qquad
+ U=\begin{bmatrix}4&-2&2\\0&4&2\\0&0&4\end{bmatrix},\qquad
+ G=\begin{bmatrix}2&0&0\\-1&2&0\\1&1&2\end{bmatrix}.
+\]
+
+\noindent\textbf{Ex 5-1.}
+\[A^{-1}=\begin{bmatrix}0&-1&1\\1&0&-1\\-1&1&1\end{bmatrix}.\]
+
+\noindent\textbf{Ex 5-2.}
+\[
+ A^{-1}=\frac12\begin{bmatrix}1&1&-1\\-1&1&1\\1&-1&1\end{bmatrix}.
+\]
+
+\noindent\textbf{Ex 6-1.}
+\[
+ [T]_{\mathcal B}=\begin{bmatrix}2&2&0&0\\0&-1&1&0\\0&1&1&2\\0&0&0&0\end{bmatrix},
+ \qquad \mathcal B=(E_{11},E_{21},E_{12},E_{22}).
+\]
+
+\noindent\textbf{Ex 6-2.}
+\[
+ [T]=\begin{bmatrix}1&1&1\\0&1&0\end{bmatrix}.
+\]
+
+\noindent\textbf{Ex 7-1.}
+\[M'=\begin{bmatrix}3&-1\\0&3\\2&0\end{bmatrix}.\]
+
+\noindent\textbf{Ex 7-2.}
+\[
+ M'=\begin{bmatrix}3&0&0\\2&1&0\\-1&1&2\end{bmatrix}.
+\]
+
+\noindent\textbf{Ex 8-1.}
+对偶基为 $(f_0,f_1,f_2,f_3,f_4)$, 其中 $f_k(p)=p^{(k)}(1)/k!$.
+\[
+ [D^\vee]=
+ \begin{bmatrix}
+ 0&0&0&0&0\\
+ 1&0&0&0&0\\
+ 0&2&0&0&0\\
+ 0&0&3&0&0\\
+ 0&0&0&4&0
+ \end{bmatrix},\qquad D(p)=p'.
+\]
+
+\noindent\textbf{Ex 8-2.}
+\[
+ [S]=
+ \begin{bmatrix}
+ 1&2&1&1&1\\
+ 0&0&2&0&0\\
+ 0&0&0&3&0\\
+ 0&0&0&0&4
+ \end{bmatrix},\qquad
+ [S^\vee]=
+ \begin{bmatrix}
+ 1&0&0&0\\
+ 2&0&0&0\\
+ 1&2&0&0\\
+ 1&0&3&0\\
+ 1&0&0&4
+ \end{bmatrix}.
+\]
+$(S^\vee g)(p)=p'(0)+p(1)$.
+
+\medskip
+\noindent\textbf{Ex 9-1.}
+$J=J_2(0)\oplus J_2(0)\oplus J_1(0)$.
+取 $\operatorname{im}\phi$ 的基 $(v_1,v_2)$, 取原像 $v_3,v_4$ 满足
+$\phi(v_3)=v_1$, $\phi(v_4)=v_2$, 再将 $(v_1,v_2)$ 补成 $\ker\phi$ 的基 $(v_1,v_2,v_5)$.
+Jordan 基可取 $(v_1,v_3,v_2,v_4,v_5)$.
+
+\medskip
+\noindent\textbf{Ex 9-2.}
+三条链的长度为 $4,2,1$, 即 $J=J_4(0)\oplus J_2(0)\oplus J_1(0)$.
+
+\medskip
+\noindent\textbf{Ex 10-1.}
+可取 $w=(1,-i,-1)^{\mathsf T}$,
+\[
+ H=I-\frac{2ww^*}{w^*w}
+ =\frac13\begin{bmatrix}1&-2i&2\\2i&1&-2i\\2&2i&1\end{bmatrix},
+ \qquad
+ H^*AH=\begin{bmatrix}3+i&3i&-1\\0&i&4i\\0&-3i&1+i\end{bmatrix}.
+\]
+
+\noindent\textbf{Ex 10-2.}
+\[
+ H_1=\frac13\begin{bmatrix}1&2i&2\\-2i&1&2i\\2&-2i&1\end{bmatrix},
+ \qquad
+ H_2=\begin{bmatrix}1&0&0\\0&4/5&3i/5\\0&-3i/5&-4/5\end{bmatrix}.
+\]
+可取 $Q=H_1H_2$, 此时
+\[
+ Q^*AQ=\begin{bmatrix}4-i&-9i/5&13/5\\0&-2-i&i\\0&0&5-i\end{bmatrix}.
+\]
+
+\noindent\textbf{Ex 11-1.}
+\[
+ J=\begin{bmatrix}2&1&0\\0&2&0\\0&0&0\end{bmatrix},\qquad
+ P=\begin{bmatrix}1&0&1\\1&1&1\\0&1&1\end{bmatrix},\qquad AP=PJ.
+\]
+
+\noindent\textbf{Ex 11-2.}
+\[
+ J=\begin{bmatrix}-1&1&0\\0&-1&0\\0&0&1\end{bmatrix},\qquad
+ P=\begin{bmatrix}1&1&0\\0&1&1\\1&0&0\end{bmatrix},\qquad AP=PJ.
+\]
+
+\medskip
+\noindent\textbf{Ex 12-1.}
+可取
+\[
+ J=\begin{bmatrix}1&0&0\\0&2&0\\0&0&2\end{bmatrix},\qquad
+ P=\begin{bmatrix}1&0&2\\1&1&0\\1&0&1\end{bmatrix},\qquad AP=PJ.
+\]
+$A$ 可以对角化.
+
+\noindent\textbf{Ex 12-2.}
+可取
+\[
+ J=\begin{bmatrix}0&0&0\\0&1&0\\0&0&1\end{bmatrix},\qquad
+ P=\begin{bmatrix}1&-1&-1\\-1&1&0\\1&0&1\end{bmatrix},\qquad AP=PJ.
+\]
+$A$ 可以对角化.
+
+\medskip
+\noindent\textbf{Ex 13-1.}
+$m_A(t)=t^3(t-2)^2$.
+
+\medskip
+\noindent\textbf{Ex 13-2.}
+$\chi_A(t)=(t+1)^4(t-3)^2$, $m_A(t)=(t+1)^2(t-3)$.
+
+\medskip
+\noindent\textbf{Ex 14-1.}
+$A=Q\Lambda Q^{\mathsf T}$, 其中
+\[
+ Q=\begin{bmatrix}
+ 1/\sqrt{2}&1/\sqrt{2}&0\\
+ 0&0&1\\
+ 1/\sqrt{2}&-1/\sqrt{2}&0
+ \end{bmatrix},\qquad
+ \Lambda=\begin{bmatrix}6&0&0\\0&2&0\\0&0&1\end{bmatrix}.
+\]
+
+\noindent\textbf{Ex 14-2.}
+$A=Q\Lambda Q^{\mathsf T}$, 其中
+\[
+ Q=\begin{bmatrix}
+ 1/\sqrt{3}&1/\sqrt{2}&1/\sqrt{6}\\
+ 1/\sqrt{3}&-1/\sqrt{2}&1/\sqrt{6}\\
+ 1/\sqrt{3}&0&-2/\sqrt{6}
+ \end{bmatrix},\qquad
+ \Lambda=\begin{bmatrix}4&0&0\\0&1&0\\0&0&1\end{bmatrix}.
+\]
+
+\noindent\textbf{Ex 15-1.}
+\[
+ U=\begin{bmatrix}
+ 1/\sqrt3&1/\sqrt2&1/\sqrt6\\
+ 1/\sqrt3&-1/\sqrt2&1/\sqrt6\\
+ 1/\sqrt3&0&-2/\sqrt6
+ \end{bmatrix},\qquad
+ \Lambda=\operatorname{diag}(4+i,1+i,1+i).
+\]
+$A^*A=AA^*$, $U^*U=I_3$, $A=U\Lambda U^*$.
+
+\noindent\textbf{Ex 15-2.}
+\[
+ U=\begin{bmatrix}
+ 1/\sqrt3&1/\sqrt2&1/\sqrt6\\
+ i/\sqrt3&-i/\sqrt2&i/\sqrt6\\
+ -1/\sqrt3&0&2/\sqrt6
+ \end{bmatrix},\qquad
+ \Lambda=\operatorname{diag}(6,2,0).
+\]
+$U^*U=I_3$, $A=U\Lambda U^*$.
+
+\noindent\textbf{Ex 16-1.}
+\[
+ D=\operatorname{diag}(1,-1,0),\qquad
+ P=\begin{bmatrix}\sqrt2&1/\sqrt2&1/\sqrt2\\0&1/\sqrt2&-1/\sqrt2\\0&0&1\end{bmatrix},\qquad A=P^{\mathsf T}DP.
+\]
+
+\noindent\textbf{Ex 16-2.}
+\[
+ D=\operatorname{diag}(1,1,-1),\qquad
+ P=\begin{bmatrix}1&1&1\\0&0&1\\1&-1&0\end{bmatrix},\qquad
+ A=P^{\mathsf T}DP.
+\]
+
+\noindent\textbf{Ex 17-1.}
+\[
+ G=\begin{bmatrix}1&0&0&0\\0&1&0&0\\0&0&0&1\\0&0&1&0\end{bmatrix}.
+\]
+正惯性指数为 $3$, 负惯性指数为 $1$, 零块大小为 $0$.
+
+\medskip
+\noindent\textbf{Ex 17-2.}
+\[
+ G=\begin{bmatrix}2&1&1\\1&0&0\\1&0&0\end{bmatrix}.
+\]
+正惯性指数为 $1$, 负惯性指数为 $1$, 零块大小为 $1$.
+
+\medskip
+\noindent\textbf{Ex 18-1.}
+\[
+ \left(E_{11},\quad E_{12},\quad
+ \frac{E_{21}-E_{11}}{\sqrt2},\quad \frac{E_{22}-E_{12}}{\sqrt2}\right).
+\]
+
+\noindent\textbf{Ex 18-2.}
+\[
+ \left(\frac{1}{\sqrt3},\quad \frac{x}{\sqrt2},\quad \frac{3x^2-2}{\sqrt6}\right).
+\]
+
+\noindent\textbf{Ex 19-1.}
+\[
+ Q=\begin{bmatrix}1/\sqrt2&1/\sqrt3\\0&1/\sqrt3\\1/\sqrt2&-1/\sqrt3\end{bmatrix},\qquad
+ R=\begin{bmatrix}\sqrt2&\sqrt2\\0&\sqrt3\end{bmatrix}.
+\]
+
+\noindent\textbf{Ex 19-2.}
+\[
+ Q=\begin{bmatrix}1/\sqrt2&1/\sqrt{10}\\1/\sqrt2&-1/\sqrt{10}\\0&2/\sqrt{10}\\0&2/\sqrt{10}\end{bmatrix},\qquad
+ R=\begin{bmatrix}\sqrt2&1/\sqrt2\\0&\sqrt{10}/2\end{bmatrix}.
+\]
+
+\noindent\textbf{Ex 20-1.}
+\[
+ Q=I_2,\qquad R=\begin{bmatrix}1&1&2\\0&1&-1\end{bmatrix}.
+\]
+
+\noindent\textbf{Ex 20-2.}
+\[
+ Q=\frac1{\sqrt2}\begin{bmatrix}1&-1\\1&1\end{bmatrix},\qquad
+ R=\begin{bmatrix}\sqrt2&2\sqrt2&1/\sqrt2&0\\0&0&1/\sqrt2&-\sqrt2\end{bmatrix}.
+\]
+第 $3$ 列产生第二个正交方向.
+
+\medskip
+\noindent\textbf{Ex 21-1.}
+\[
+ Q=\begin{bmatrix}1/\sqrt2&1/\sqrt3\\1/\sqrt2&-1/\sqrt3\\0&1/\sqrt3\end{bmatrix},\qquad
+ R=\begin{bmatrix}0&\sqrt2&\sqrt2\\0&0&\sqrt3\end{bmatrix}.
+\]
+
+\noindent\textbf{Ex 21-2.}
+\[
+ Q=\frac1{\sqrt3}\begin{bmatrix}1\\1\\0\\1\end{bmatrix},\qquad
+ R=\begin{bmatrix}\sqrt3&0&2\sqrt3\end{bmatrix}.
+\]
+$Q$ 为 $4\times1$, $R$ 为 $1\times3$.
+
+\medskip
+\noindent\textbf{Ex 22-1.}
+\[
+ P=\frac13\begin{bmatrix}2&-1&1\\-1&2&1\\1&1&2\end{bmatrix}.
+\]
+
+\noindent\textbf{Ex 22-2.}
+\[
+ P=\frac16\begin{bmatrix}1&-1&2\\-1&1&-2\\2&-2&4\end{bmatrix},\qquad
+ P\begin{bmatrix}1\\2\\1\end{bmatrix}=\frac16\begin{bmatrix}1\\-1\\2\end{bmatrix}.
+\]
+
+\noindent\textbf{Ex 23-1.}
+\[
+ U=\begin{bmatrix}1/\sqrt5&0&-2/\sqrt5\\0&1&0\\2/\sqrt5&0&1/\sqrt5\end{bmatrix},\qquad
+ \Sigma=\begin{bmatrix}\sqrt{10}&0\\0&\sqrt2\\0&0\end{bmatrix},\qquad
+ V=\frac1{\sqrt2}\begin{bmatrix}1&1\\1&-1\end{bmatrix}.
+\]
+
+\noindent\textbf{Ex 23-2.}
+\[
+ U=\frac1{\sqrt5}\begin{bmatrix}1&-2\\2&1\end{bmatrix},\qquad
+ \Sigma=\begin{bmatrix}5&0&0\\0&0&0\end{bmatrix},\qquad
+ V=\begin{bmatrix}1/\sqrt5&-2/\sqrt5&0\\2/\sqrt5&1/\sqrt5&0\\0&0&1\end{bmatrix}.
+\]
+
+\noindent\textbf{Ex 24-1.}
+\[
+ Q=\frac13\begin{bmatrix}1&-2&-2\\-2&1&-2\\-2&-2&1\end{bmatrix},\qquad
+ H=\frac13\begin{bmatrix}4&1&1\\1&4&1\\1&1&4\end{bmatrix}.
+\]
+
+\noindent\textbf{Ex 24-2.}
+\[
+ Q=\begin{bmatrix}0&1&0\\0&0&1\\1&0&0\end{bmatrix},\qquad
+ H=\begin{bmatrix}2&1&1\\1&2&1\\1&1&2\end{bmatrix}.
+\]
+\[
+ H^2=A^{\mathsf T}A=\begin{bmatrix}6&5&5\\5&6&5\\5&5&6\end{bmatrix}.
+\]
+
+\noindent\textbf{Ex 25-1.}
+\[
+ A^\dagger=\begin{bmatrix}1/2&1/2&0\\1/6&-1/6&1/3\end{bmatrix}.
+\]
+
+\noindent\textbf{Ex 25-2.}
+\[
+ A^\dagger=\frac1{25}\begin{bmatrix}1&2\\2&4\\0&0\end{bmatrix}.
+\]
+
+\noindent\textbf{Ex 26-1.}
+\[
+ \widehat x=\frac13\begin{bmatrix}2\\2\end{bmatrix},\qquad
+ b-A\widehat x=\frac13\begin{bmatrix}2\\-2\\-2\end{bmatrix}.
+\]
+
+\noindent\textbf{Ex 26-2.}
+\[
+ \widehat x=\frac14\begin{bmatrix}3\\2\\5\end{bmatrix},\qquad
+ A\widehat x=\frac14\begin{bmatrix}3\\5\\7\\5\end{bmatrix},\qquad
+ b-A\widehat x=\frac14\begin{bmatrix}1\\-1\\1\\-1\end{bmatrix}.
+\]
+
+\noindent\textbf{Ex 27-1.}
+\[
+ x=\begin{bmatrix}t\\1/3-t\\4/3\end{bmatrix}\quad(t\in\mathbb R),\qquad
+ x_{\min}=\frac16\begin{bmatrix}1\\1\\8\end{bmatrix}.
+\]
+
+\noindent\textbf{Ex 27-2.}
+正规方程的全部解及最短解为
+\[
+ x=\begin{bmatrix}2-s\\3-t\\s\\t\end{bmatrix}\quad(s,t\in\mathbb R),\qquad
+ x_{\min}=\begin{bmatrix}1\\3/2\\1\\3/2\end{bmatrix}.
+\]
+\[
+ A^\dagger=\begin{bmatrix}1/4&0&1/4\\0&1/2&0\\1/4&0&1/4\\0&1/2&0\end{bmatrix},\qquad
+ A^\dagger b=x_{\min}.
+\]
+
+\end{document}
